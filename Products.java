@@ -118,4 +118,14 @@ public class Products {
     {
         setProductPrice(updatedPrice);
     }
+
+    public void discount(double perc)
+    {
+        return price - (price*perc/100);
+    }
+     
+    public String detailsProduct()
+    {
+        return "Product Name " + productName + "Product ID" + productIDVal + "Price $" + productPrice;
+    }
 }
