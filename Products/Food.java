@@ -1,12 +1,13 @@
+package Products;
 
-public class Products {
+public class Food {
     private String productIDVal;
     private String productName;
     private double productPrice;
     private int productQuantity;
     private String productDescription;
 
-    public Products(String productID, String name, double price, int quantity, String description)
+    public Food(String productID, String name, double price, int quantity, String description)
     {
         productIDVal = productID;
         productName = name;

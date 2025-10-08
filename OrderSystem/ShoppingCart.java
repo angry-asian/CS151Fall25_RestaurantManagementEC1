@@ -1,7 +1,10 @@
+package OrderSystem;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class ShoppingCart extends ArrayList<Products> {
+import Products.Food;
+
+public class ShoppingCart extends ArrayList<Food> {
 
     public boolean equals(Object o) {
         if(o instanceof ShoppingCart) {
@@ -21,7 +24,7 @@ public class ShoppingCart extends ArrayList<Products> {
         return false;
     }
 
-    public void addItem(Products newest) {
+    public void addItem(Food newest) {
         add(newest);
     }
 
@@ -37,9 +40,9 @@ public class ShoppingCart extends ArrayList<Products> {
     }
 
     public void removeAllOfItem(String productName) {
-        Iterator<Products> orderList = iterator();
+        Iterator<Food> orderList = iterator();
         boolean productFound = false;
-        Products currProd = null;
+        Food currProd = null;
         while(orderList.hasNext() && !productFound) {
             currProd = orderList.next();
             if(currProd.getName().equals(productName)) {
@@ -54,7 +57,7 @@ public class ShoppingCart extends ArrayList<Products> {
         }
     }
 
-    public void removeAllOfItem(Products p) {
+    public void removeAllOfItem(Food p) {
         if(contains(p)) {
             remove(p);
         }
@@ -63,7 +66,7 @@ public class ShoppingCart extends ArrayList<Products> {
         }
     }
 
-    public void removeQuantity(Products p) {
+    public void removeQuantity(Food p) {
         if(contains(p)) {
             
         }
