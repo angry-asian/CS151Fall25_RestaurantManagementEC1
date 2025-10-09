@@ -4,11 +4,11 @@ import java.util.Iterator;
 
 import Products.Food;
 
-public class ShoppingCart extends ArrayList<Food> {
+public class OrderCheckout extends ArrayList<Food> {
 
     public boolean equals(Object o) {
-        if(o instanceof ShoppingCart) {
-            ShoppingCart otherCart = (ShoppingCart)o;
+        if(o instanceof OrderCheckout) {
+            OrderCheckout otherCart = (OrderCheckout)o;
             if(otherCart.size() == size()) {
                 boolean allSame = true;
                 for(int i = 0; i < size(); i++) {
@@ -45,7 +45,7 @@ public class ShoppingCart extends ArrayList<Food> {
         Food currProd = null;
         while(orderList.hasNext() && !productFound) {
             currProd = orderList.next();
-            if(currProd.getName().equals(productName)) {
+            if(currProd.equals(productName)) {
                 productFound = true;
             }
         }

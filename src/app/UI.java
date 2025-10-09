@@ -15,7 +15,7 @@ public abstract class UI {
             System.out.println("q) Quit");
             System.out.println();
             System.out.println(msg);
-            System.out.print("\nSelect an option: ");
+            System.out.print("Select an option: ");
 
             String input = sc.nextLine(); 
 
@@ -41,19 +41,20 @@ public abstract class UI {
     private static void customerUser(Scanner sc) {
             boolean inCustomerUser = true;
             while (inCustomerUser) {
-                System.out.println("\n--- Customer ---");
+                System.out.println();
+                System.out.println("--- Customer ---");
                 System.out.println("1) View menu");
                 System.out.println("2) Place order");
                 System.out.println("3) Place reservation");
                 System.out.println("b) Back");
-                System.out.print("\nChoose an option: ");
+                System.out.print("Choose an option: ");
 
                 String input = sc.nextLine();
                 switch (input.trim()) {
                     case "1": System.out.println("Showing restaurant menu..."); break;
                     case "2": System.out.println("Order placed successfully!"); break;
                     case "3": System.out.println("Reservation placed successfully"); break;
-                    case "b": case "B": inCustomerUser = false; break;
+                    case "b": inCustomerUser = false; break;
                     default: System.out.println("Unknown option: " + input);
                 }
             }
@@ -61,12 +62,13 @@ public abstract class UI {
     private static void employeeUser(Scanner sc) {
         boolean inEmployeeUser = true;
         while (inEmployeeUser) {
-            System.out.println("\n--- Employee ---");
+            System.out.println();
+            System.out.println("--- Employee ---");
             System.out.println("Please select what type of employee you are:");
             System.out.println("1) Server");
             System.out.println("2) Manager");
             System.out.println("b) Back");
-            System.out.print("\nChoose an option: ");
+            System.out.print("Choose an option: ");
 
             String input = sc.nextLine();
             switch (input.trim()) {
