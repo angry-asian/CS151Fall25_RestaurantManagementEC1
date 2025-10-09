@@ -1,7 +1,7 @@
 package Products;
 
 public interface Allergy {
-    float altercationPrice = 3.99f;
+    float altercationPrice = 1.99f;
     void allergyWarning();
     void foodAltercation();
 }
