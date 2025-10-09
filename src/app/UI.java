@@ -2,7 +2,7 @@ package app;
 import java.util.Scanner;
 
 public abstract class UI {
-    public static void main(String[] args) {
+    public static void runUI() {
         Scanner sc = new Scanner(System.in);
         boolean running = true;
         String msg = " ";

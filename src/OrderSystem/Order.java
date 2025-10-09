@@ -47,17 +47,4 @@ public class Order
         System.out.println("Products: " + products);
         System.out.println("Status: " + status);
     }
-
-    public static void main(String[] args) 
-    {
-        Order order = new Order("Nam Nguyen");
-        order.addProduct("Jacket");
-        order.addProduct("Wallet");
-        order.disPlayOrderDetails();
-        System.out.println("\n");
-
-        order.removeProduct("Wallet");
-        order.setStatus("Shipped");
-        order.disPlayOrderDetails();
-    }
 }
