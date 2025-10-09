@@ -1,14 +1,13 @@
-package Inventory;
+package StorageUnits;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import OrderSystem.Order;
-import Products.Food;
 import Users.Customer;
 import Users.Admin;
 
-public final class Inventory {
+public final class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
     private static Map<String, Admin> admins = new HashMap<>();
     private static Map<String, Customer> customers = new HashMap<>();
