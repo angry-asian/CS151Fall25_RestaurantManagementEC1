@@ -1,4 +1,4 @@
-package UI;
+package app;
 import java.util.Scanner;
 
 public abstract class UI {
