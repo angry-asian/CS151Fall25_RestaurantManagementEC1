@@ -9,9 +9,6 @@ import Users.Admin;
 
 public final class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
-    private static Map<String, Admin> admins = new HashMap<>();
-    private static Map<String, Customer> customers = new HashMap<>();
-    private static Map<String, Order> orders = new HashMap<>();
 
     public Inventory() {
         stock.put("PBJ", 0);
@@ -19,12 +16,24 @@ public final class Inventory implements Storage {
         stock.put("Steak", 0);
         stock.put("Salad", 0);
     }
-    public static void initialize(){
-        // admins.put("admin1", new Admin("admin1", "password"));
-        // customers.put("exist", new Customer("exist"));
+    @Override
+    public void displayStorageInfo(){
+        
+    }
+    private void dailyRestock(){
+        // implement
+    }
+    private void stockClearAll(){
+        stock.put("PBJ", 0);
+        stock.put("Pizza", 0);
+        stock.put("Steak", 0);
+        stock.put("Salad", 0);  
+    }
+    private void stockClear(){
+        // implement
     }
 
-    public void displayMenu(){
-        
+    private void decreaseStock(){
+        // implement
     }
 }

@@ -1,10 +1,13 @@
 package app;
 
 import java.util.Scanner;
+import StorageUnits.Database;
+import StorageUnits.Inventory;
 
 
 public class Main {
-    
+    Inventory inv = new Inventory();
+    Database db = new Database();
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         boolean bomboclat = true;

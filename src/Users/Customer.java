@@ -6,8 +6,23 @@ public class Customer extends User {
         super(userName, userID);
         this.orderCount = 0;
     }
-    public boolean isReturningCustomer(){
-        return this.orderCount > 0;
+    @Override
+    public void createUser() {
+        // implement
+
     }
 
+    @Override
+    public void processOrder() {
+        // implement
+
+    }
+
+    private void cancelOrder(){
+        // implement
+    }
+    
+    private void addPhoneNum(){
+        // implement
+    }
 }

@@ -1,7 +1,6 @@
 package Users;
 
-import Inventory.Inventory;
-import Products.Food;
+import StorageUnits.Inventory;
 
 public class Admin extends User {
     private int adminPIN;
@@ -16,8 +15,24 @@ public class Admin extends User {
     public boolean increaseStock(Inventory inv, String foodType, int amount) {
         return true; // placeholder 
     }
-    public void changePrice(Food f, double newPrice) {
-        System.out.println("placeholder");
+
+    @Override
+    public void createUser() {
+        // implement
+        
     }
 
+    @Override
+    public void processOrder() {
+        // implement
+        
+    }
+
+    private void changePrice() {
+        // implement
+    }
+
+    private void increaseStock() {
+        // implement
+    }
 }
