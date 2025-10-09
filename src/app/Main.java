@@ -9,9 +9,9 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         boolean bomboclat = true;
         while(bomboclat) {
-            System.out.println("1. Run App, 2. Run Unit Test, or type 'exit' to quit program.");
+            System.out.println("1. Run App, 2. Run Unit Test, or type 'EXIT' to quit program.");
             System.out.print("Select: ");
-            String choice = sc.nextLine().trim().toLowerCase();
+            String choice = sc.nextLine().trim();
             if(choice.equals("1")) {
                 System.out.println();
                 System.out.println("Starting application UI");
@@ -26,13 +26,13 @@ public class Main {
                 UnitTest.runTests();
                 break;
             }
-            if(choice.equals("exit")) {
+            if(choice.equals("EXIT")) {
                 System.out.println();
                 System.out.println("Goodbye.");
                 System.out.println();
                 break;
             }
-            System.out.println("Invalid choice. Please enter 1, 2, or exit.");
+            System.out.println("Invalid choice. Please enter 1, 2, or EXIT.");
         }
         sc.close();
     }
