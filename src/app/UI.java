@@ -4,11 +4,13 @@ import Users.Customer;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
+
+import Exceptions.ExceededCapacityException;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import StorageUnits.Database;
-import StorageUnits.ExceededCapacityException;
 import StorageUnits.Inventory;
 import Users.Customer;
 import Users.Manager;
@@ -24,12 +26,6 @@ public abstract class UI {
         Scanner sc = new Scanner(System.in);
         running = true;
         String msg = " ";
-
-        Map<String, Double> catalog = new HashMap<>();
-        catalog.put("Pizza", 12.99);
-        catalog.put("PBJ", 5.99);
-        catalog.put("Steak", 18.50);
-        catalog.put("Salad", 7.25);
 
         while (running) {
             System.out.println("=== Restaurant ===");

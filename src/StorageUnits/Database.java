@@ -6,6 +6,8 @@ import Users.Manager;
 import java.util.HashMap;
 import java.util.Map;
 
+import Exceptions.ExceededCapacityException;
+
 public class Database implements Storage {
     private static Map<String, Manager> managers = new HashMap<>();
     private static Map<String, Customer> customers = new HashMap<>();

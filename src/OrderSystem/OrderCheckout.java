@@ -4,13 +4,12 @@ import java.util.Iterator;
 
 
 public final class OrderCheckout {
-    private Order order;
 
-    public OrderCheckout(Order order){
-        this.order = order;
+    public OrderCheckout(){
+
     }
     private void prepOrder(){
-        System.out.println("Creating your order " + order.getOrderID());
+        System.out.println("Creating your order ");
     }
     private float foodAlter(){
         return 0.0f;

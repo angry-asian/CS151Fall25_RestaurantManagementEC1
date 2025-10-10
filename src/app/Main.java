@@ -1,13 +1,15 @@
 package app;
 
 import StorageUnits.Database;
-import StorageUnits.ExceededCapacityException;
 import StorageUnits.Inventory;
 import Users.Customer;
 import Users.Manager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import OrderSystem.OrderCheckout;
+
+import Exceptions.ExceededCapacityException;
 
 
 public class Main{
@@ -15,21 +17,14 @@ public class Main{
 
         Inventory inv = new Inventory();
         Database db = new Database();
+        OrderCheckout oc = new OrderCheckout();
 
         // pre loading some inventory and users
 
-        inv.increaseStock("Pizza",10);
-        inv.increaseStock("PBJ",8);
-        inv.increaseStock("Steak",5);
-        inv.increaseStock("Salad", 6);
-
-
-        //List<Customer> customers = new ArrayList<>();
-        //customers.add(new Customer("Nam Nguyen",  "999-999-9999",3));
-        //customers.add(new Customer("John D",      "111-111-1111", 4));
-        //customers.add(new Customer("Lisa R",  "222-222-2222",6));
-        //Manager manager = new Manager("Admin", "000-000-0000", 1234);
-
+        //inv.increaseStock("Pizza",10);
+        //inv.increaseStock("PBJ",8);
+        //inv.increaseStock("Steak",5);
+        //inv.increaseStock("Salad", 6);
 
 
         Scanner sc = new Scanner(System.in);
