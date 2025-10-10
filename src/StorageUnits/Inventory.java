@@ -38,8 +38,15 @@ public class Inventory implements Storage {
     }
 
     public void stockClear(String key){ 
-        stock.put(key, 0);
-        System.out.println(key + " Stock entirely cleared");
+        if (!stock.containsKey(key))
+        {
+            System.out.println("Item " + key + "does not exist.");
+            return;
+        }
+        else{
+            stock.put(key, 0);
+            System.out.println(key + " Stock entirely cleared");
+        }
     }
 
 
