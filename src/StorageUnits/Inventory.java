@@ -52,7 +52,7 @@ public class Inventory implements Storage {
             current = stock.get(item);
         }
         stock.put(item,current+addAmount);
-        System.out.println("Increased " + item + "stock by " + addAmount);
+        //System.out.println("Increased " + item + "stock by " + addAmount);
     }
 
     public void decreaseStock(String item, int amountDec){
@@ -69,7 +69,7 @@ public class Inventory implements Storage {
         }
 
         stock.put(item, current-amountDec);
-        System.out.println("Decreased " + item + "stock by " + amountDec);
+        //System.out.println("Decreased " + item + "stock by " + amountDec);
     }
 
     public int getStock(String item)
