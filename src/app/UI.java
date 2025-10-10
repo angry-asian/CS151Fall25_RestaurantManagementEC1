@@ -3,35 +3,53 @@ import Users.Customer;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
+import java.util.HashMap;
+import java.util.Map;
+import StorageUnits.Database;
+import StorageUnits.Inventory;
+import Users.Customer;
+import Users.Manager;
+import OrderSystem.Order;
+import OrderSystem.OrderCheckout;
 
 public abstract class UI {
 
     private static boolean running = true;
 
-    public static void runUI() {
+    public static void runUI(Database db, Inventory inv) {
         Scanner sc = new Scanner(System.in);
+        boolean running = true;
         String msg = " ";
+
+        Map<String, Double> catalog = new HarshMap<>();
+        catalog.put("Pizza", 12.99);
+        catalog.put("PBJ", 5.99);
+        catalog.put("Steak", 18.50);
+        catalog.put("Salad", 7.25);
+
 
         while (running) {
             System.out.println("=== Restaurant ===");
             System.out.println("Please select what type of user you are:");
             System.out.println("1) Customer");
             System.out.println("2) Employee");
-            System.out.println("EXIT");
+            System.out.println("Please type EXIT to quit");
             System.out.println();
             System.out.println(msg);
             System.out.print("Select an option: ");
 
-            String input = sc.nextLine(); 
+            String input = sc.nextLine().trim();
+            msg = "";
             
             switch (input.trim()) {
                 case "1":
-                    customerUser(sc);
+                    customerUser(sc, db, inv, catalog);
                     break;
                 case "2":
-                    employeeUser(sc);
+                    employeeUser(sc, db, inv, catalog);
                     break;
                 case "EXIT": 
+                case "exit":
                     running = false;
                     break;
                 default:
@@ -47,7 +65,7 @@ public abstract class UI {
 
 
     
-    private static void customerUser(Scanner sc) {
+    private static void customerUser(Scanner sc, Database db, Inventory inv, Map<String, Double> catalog) {
             boolean inCustomerUser = true;
             while (inCustomerUser && running) {
                 System.out.println();

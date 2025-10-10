@@ -17,14 +17,6 @@ public class Database implements Storage {
         initializeUsers();
     }
 
-    @Override
-    public void displayStorageInfo() {
-        System.out.println("Managers: " + managers.size());
-        System.out.println("Customers: " + customers.size());
-        System.out.println("Orders: " + orders.size());
-        System.out.println("Total Revenue: " + totalRevenue);
-    }
-
     private void initializeUsers()
     {
         managers.put("admin1", new Manager("admin1",12345));
@@ -88,10 +80,17 @@ public class Database implements Storage {
         }
     }
 
+    @Override
+    public void displayStorageInfo() {
+        System.out.println("Managers: " + managers.size());
+        System.out.println("Customers: " + customers.size());
+        System.out.println("Orders: " + orders.size());
+        System.out.println("Total Revenue: " + totalRevenue);
+    }
+
     public double getTotalRev()
     {
         return totalRevenue;
     }
-
 
 }

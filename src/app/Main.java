@@ -9,11 +9,18 @@ import java.util.List;
 import java.util.Scanner;
 
 
-public class Main {
-    Inventory inv = new Inventory();
-    Database db = new Database();
+public class Main{
     public static void main(String[] args){
 
+        Inventory inv = new Inventory();
+        Database db = new Database();
+
+        // pre loading some inventory and users
+
+        inv.increaseStock("Pizza",10);
+        inv.increaseStock("PBJ",8);
+        inv.increaseStock("Steak",5);
+        inv.increaseStock("Salad", 6);
 
 
         //List<Customer> customers = new ArrayList<>();
@@ -25,8 +32,8 @@ public class Main {
 
 
         Scanner sc = new Scanner(System.in);
-        boolean bomboclat = true;
-        while(bomboclat) {
+        boolean loop = true;
+        while(loop) {
             System.out.println("1. Run App, 2. Run Unit Test, or type 'EXIT' to quit program.");
             System.out.print("Select: ");
             String choice = sc.nextLine().trim();
@@ -34,7 +41,7 @@ public class Main {
                 System.out.println();
                 System.out.println("Starting application UI");
                 System.out.println();
-                UI.runUI(customers);
+                UI.runUI(db,inv);
                 break;
             }
             if(choice.equals("2")) {
@@ -44,14 +51,15 @@ public class Main {
                 UnitTest.runTests();
                 break;
             }
-            if(choice.equals("EXIT")) {
+            if(choice.equalsIgnoreCase("EXIT")) {
                 System.out.println();
                 System.out.println("Goodbye.");
                 System.out.println();
                 break;
-            }
             System.out.println("Invalid choice. Please enter 1, 2, or EXIT.");
         }
         sc.close();
     }
+}
+
 }
