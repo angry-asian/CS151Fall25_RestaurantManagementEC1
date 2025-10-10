@@ -10,6 +10,12 @@ public class Database implements Storage {
     private static Map<String, Manager> managers = new HashMap<>();
     private static Map<String, Customer> customers = new HashMap<>();
     private static Map<String, Order> orders = new HashMap<>();
+    private double totalRevenue = 0.0;
+
+    public Database()
+    {
+        initializeUsers();
+    }
 
     @Override
     public void displayStorageInfo() {
@@ -17,17 +23,74 @@ public class Database implements Storage {
         System.out.println("Customers: " + customers.size());
         System.out.println("Orders: " + orders.size());
     }
-    private void initializeUsers(){
-        managers.put("admin1", new Manager("admin1", 1234));
-        customers.put("exist", new Customer("exist"));
+
+    private void initializeUsers()
+    {
+        managers.put("admin1", new Manager("admin1",12345));
+        customers.put("something@gmail.com", new Customer("Example User", "example@gmail.com"));
     }
-    private void clearCustomers(){
-        // implement
+
+    public void addManager(String idVal, Manager manager)
+    {
+        managers.put(idVal, manager);
     }
-    private void clearAdmins(){
-        //implement
+    public Manager getManagerWithID(String idVal)
+    {
+        return managers.get(idVal);
     }
-    private void updateRevenue(){
-        // implement
+
+    public void addCustomer(Customer cust) throws ExceededCapacityException{
+        if(customers.size() > Storage.MAXIMUM_CAPACITY)
+        {
+            throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
+        }
+        else{
+            customers.put(cust.getEmail(), cust);
+            System.out.println("Added customer: " + cust.getUserName());
+        }
     }
+
+    public Customer getCustByEmail(String email)
+    {
+        return customers.get(email);
+    }
+
+    public void clearCustomers()
+    {
+        customers.clear();
+        System.out.println("All the customers are cleared from the database.");
+    }
+
+    public void clearAdmins(){
+        managers.clear();
+        System.out.println("All the admins are cleared from the database.");
+    }
+
+    public void updateRevenue(double amtVal){
+        try{
+            if(amtVal <=0)
+            {
+                throw new IllegalArgumentException("Amount cannot be negative or zero, must be greater than 0");
+
+            }
+            totalRevenue += amtVal;
+            System.out.printf("Succesfully updated the revenue. Current total revenue is: %.2f", totalRevenue);
+        }
+
+        catch(IllegalArgumentException e)
+        {
+            System.out.println("Revenue Update Fail! " + e.getMessage());
+        }
+        catch(Exception e)
+        {
+            System.out.println("An unepxected error occured during the update of the revenue" + e.getMessage());
+        }
+    }
+
+    public double getTotalRev()
+    {
+        return totalRevenue;
+    }
+
+
 }
