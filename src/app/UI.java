@@ -3,6 +3,7 @@ import Users.Customer;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import StorageUnits.Database;
@@ -15,13 +16,14 @@ import OrderSystem.OrderCheckout;
 public abstract class UI {
 
     private static boolean running = true;
+    private static List<Customer> customers = new ArrayList<>();
 
     public static void runUI(Database db, Inventory inv) {
         Scanner sc = new Scanner(System.in);
-        boolean running = true;
+        running = true;
         String msg = " ";
 
-        Map<String, Double> catalog = new HarshMap<>();
+        Map<String, Double> catalog = new HashMap<>();
         catalog.put("Pizza", 12.99);
         catalog.put("PBJ", 5.99);
         catalog.put("Steak", 18.50);
@@ -46,7 +48,7 @@ public abstract class UI {
                     customerUser(sc, db, inv, catalog);
                     break;
                 case "2":
-                    employeeUser(sc, db, inv, catalog);
+                    employeeUser(sc);
                     break;
                 case "EXIT": 
                 case "exit":
