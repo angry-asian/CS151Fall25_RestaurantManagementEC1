@@ -7,7 +7,7 @@ import OrderSystem.Order;
 import Users.Customer;
 import Users.Manager;
 
-public final class Inventory implements Storage {
+public class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
     private int stockVal;
 
@@ -18,9 +18,9 @@ public final class Inventory implements Storage {
         stock.put("Salad", 0);
     }
    
+    @Override
     public void displayStorageInfo(){
-        System.out.println("So the Current Stock Count is: " + stockVal);
-        
+        System.out.println("Current Stock count is: " + stockVal);
     }
     public void dailyRestock(){
         for (String key : stock.keySet()) {
@@ -28,29 +28,57 @@ public final class Inventory implements Storage {
         }
         System.out.println("Restocked food item by a count of 10");
     }
+    /** 
     public void stockClearAll(){
         stock.put("PBJ", 0);
         stock.put("Pizza", 0);
         stock.put("Steak", 0);
         stock.put("Salad", 0);  
     }
+    */
+
+    /** 
     public void stockClear(){
         stockVal = 0;
         System.out.println("Stock entirely cleared");
     }
+    */
 
-
-    public void decreaseStock(String item, int amount){
-        stockVal = stockVal - amount;
-        if(stockVal < 0){
-            stockVal = 0;
-        }
-        System.out.println("Decreased the stock " + item + "by" + amount);
-    }
-
-    public void increaseStock(int itemID, int addAmount)
+    public void increaseStock(String item, int addAmount)
     {
-        stockVal = stockVal + addAmount;
-        System.out.println("Increase stock by " + addAmount);
+        int current = 0;
+        if(stock.containsKey(item))
+        {
+            current = stock.get(item);
+        }
+        stock.put(item,current+addAmount);
+        System.out.println("Increased " + item + "stock by " + addAmount);
     }
+
+    public void decreaseStock(String item, int amountDec){
+        if (!stock.containsKey(item))
+        {
+            System.out.println("Item " + item + "does not exist.");
+            return;
+        }
+        int current = stock.get(item);
+        if(current - amountDec < 0)
+        {
+            System.out.println("Not enough stock for " + item);
+            return;
+        }
+
+        stock.put(item, current-amountDec);
+        System.out.println("Decreased " + item + "stock by " + amountDec);
+    }
+
+    public int getStock(String item)
+    {
+        if(stock.containsKey(item))
+        {
+            return stock.get(item);
+        }
+        return 0;
+    }
+
 }
