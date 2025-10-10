@@ -5,10 +5,11 @@ import java.util.Map;
 
 import OrderSystem.Order;
 import Users.Customer;
-import Users.Manager;
+import Users.Admin;
 
 public final class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
+    private int stockVal;
 
     public Inventory() {
         stock.put("PBJ", 0);
@@ -16,24 +17,38 @@ public final class Inventory implements Storage {
         stock.put("Steak", 0);
         stock.put("Salad", 0);
     }
-    @Override
+   
     public void displayStorageInfo(){
+        System.out.println("So the Current Stock Count is: " + stockVal);
         
     }
-    private void dailyRestock(){
-        // implement
+    public void dailyRestock(){
+        stockVal += 10;
+        System.out.println("Restocked food item by a count of 10");
     }
-    private void stockClearAll(){
+    public void stockClearAll(){
         stock.put("PBJ", 0);
         stock.put("Pizza", 0);
         stock.put("Steak", 0);
         stock.put("Salad", 0);  
     }
-    private void stockClear(){
-        // implement
+    public void stockClear(){
+        stockVal = 0;
+        System.out.println("Stock entirely cleared");
     }
 
-    private void decreaseStock(){
-        // implement
+
+    public void decreaseStock(String item, int amount){
+        stockVal = stockVal - amount;
+        if(stockVal < 0){
+            stockVal = 0;
+        }
+        System.out.println("Decreased the stock " + item + "by" + amount);
+    }
+
+    public void increaseStock(int itemID, int addAmount)
+    {
+        stockVal = stockVal + addAmount;
+        System.out.println("Increase stock by " + addAmount);
     }
 }
