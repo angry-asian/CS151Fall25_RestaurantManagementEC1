@@ -1,21 +1,21 @@
 package Users;
 public class Customer extends User {
 
-    private String email;
+    private String phone;
     private int orderCount;
 
 
-    public Customer(String name, String email) 
+    public Customer(String name, String phoneNum) 
     {
         super(name);
-        this.email = email;
+        this.phone = phoneNum;
         this.orderCount = 0;
 
     }
 
-    public String getEmail()
+    public String getPhoneNumber()
     {
-        return email;
+        return phone;
     }
 
 
