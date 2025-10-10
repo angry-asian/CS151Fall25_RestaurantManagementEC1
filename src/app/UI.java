@@ -23,6 +23,7 @@ public abstract class UI {
     private static List<Customer> customers = new ArrayList<>();
 
     public static void runUI(Database db, Inventory inv) throws ExceededCapacityException {
+        Map<String, Double> catalog = db.getCatalog();
         Scanner sc = new Scanner(System.in);
         running = true;
         String msg = " ";
@@ -161,9 +162,9 @@ public abstract class UI {
 
     private static void menuDisplay(Inventory inv, Map<String, Double> catalog)
     {
-        System.out.println("\n--- Restaurant menu ---");
+        System.out.println("\n----- Restaurant menu -----");
         System.out.printf("%-10s | %-6s | %-5s\n","Item", "Price", "Stock");
-        System.out.println("----------------");
+        System.out.println("----------------------------");
         for(String itemVal: catalog.keySet())
         {
             double price = catalog.get(itemVal);
