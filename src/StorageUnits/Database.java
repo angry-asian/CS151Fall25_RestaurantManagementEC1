@@ -21,6 +21,10 @@ public class Database implements Storage {
         initializeUsers();
     }
 
+    public Map<String, Double> getCatalog() {
+    return catalog;
+    }
+
     private void initializeUsers()
     {
         managers.put("admin1", new Manager("admin1",12345));
@@ -67,6 +71,17 @@ public class Database implements Storage {
     public void clearAdmins(){
         managers.clear();
         System.out.println("All the admins are cleared from the database.");
+    }
+
+    public void updateItemPrice(String itemName, double priceNew)
+    {
+        if(!catalog.containsKey(itemName))
+        {
+            throw new IllegalArgumentException("Item does not exist in the catalog: " + itemName);
+        }
+        else{
+            catalog.put(itemName,priceNew);
+        }
     }
 
     public void updateRevenue(double amtVal){
