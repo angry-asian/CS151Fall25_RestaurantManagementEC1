@@ -5,5 +5,4 @@ public class ExceededCapacityException extends Exception {
     {
         super(message);
     }
-    
 }
