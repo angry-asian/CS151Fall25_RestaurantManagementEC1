@@ -13,6 +13,7 @@ public class Admin extends User {
         return this.adminPIN == inputPIN;
     }
     public boolean increaseStock(Inventory inv, String foodType, int amount) {
+        System.out.println("Adding the product into inventory");
         return true; // placeholder 
     }
 
