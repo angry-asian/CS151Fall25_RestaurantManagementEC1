@@ -29,6 +29,17 @@ public class Customer extends User {
         orderCount++;
     }
 
+
+    @Override
+    public void createUser() {
+        System.out.println("Customer created: " + getUserName());
+    }
+    @Override
+    public void processOrder() {
+        incrementOrder();
+        System.out.println(getUserName() + " placed an order. Total orders: " + orderCount);
+    } 
+    
     @Override
     public String welcomeMessage() 
     {
@@ -41,13 +52,11 @@ public class Customer extends User {
             return("Welcome " + this.userName + "!");
         }
     }
+
     @Override
-    public void createUser() {
-        // implement
+    public String toString()
+    {
+        return "Customer[Name='" + getUserName() + "', Phone='" + phone + "', order count=" + orderCount + "]";
     }
-    @Override
-    public void processOrder() {
-        incrementOrder();
-    }  
     
 }
