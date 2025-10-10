@@ -3,10 +3,6 @@ package StorageUnits;
 import java.util.HashMap;
 import java.util.Map;
 
-import OrderSystem.Order;
-import Users.Customer;
-import Users.Admin;
-
 public final class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
     private int stockVal;

@@ -1,11 +1,14 @@
 package app;
+import Users.Customer;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Scanner;
 
 public abstract class UI {
 
     private static boolean running = true;
 
-    public static void runUI() {
+    public static void runUI( List<Customer> customers) {
         Scanner sc = new Scanner(System.in);
         String msg = " ";
 
@@ -23,7 +26,7 @@ public abstract class UI {
             
             switch (input.trim()) {
                 case "1":
-                    customerUser(sc);
+                    customerUser(sc, customers);
                     break;
                 case "2":
                     employeeUser(sc);
@@ -41,21 +44,78 @@ public abstract class UI {
         sc.close(); 
     }
 
-    private static void customerUser(Scanner sc) {
+
+
+    
+    private static void customerUser(Scanner sc, List<Customer> customers) {
             boolean inCustomerUser = true;
             while (inCustomerUser && running) {
                 System.out.println();
                 System.out.println("--- Customer ---");
-                System.out.println("1) View menu");
+                System.out.println("1) New Customer");
+                System.out.println("2) Returning Customer");
+                System.out.println("EXIT");
+                System.out.print("Choose an option: ");
+
+                String input = sc.nextLine();
+                if(input.equals("1")) {
+                    System.out.println("Creating new customer profile\n");
+                    try {
+                        System.out.print("Enter your name: ");
+                        String name = sc.nextLine();
+
+                        System.out.print("Enter your phone number: ");
+                        String phone = sc.nextLine();
+
+                        Customer newCustomer = new Customer(name, phone);
+                        customers.add(newCustomer);
+
+                        System.out.println("\n" + newCustomer.welcomeMessage());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid input. Please enter a valid number.");
+                    }
+                } 
+
+                else if(input.equals("2")) {
+                    System.out.println("Enter your phone number:");
+                    
+                    String phone = sc.nextLine();
+                    Iterator<Customer> it = customers.iterator();
+                    boolean found = false;
+                    while(it.hasNext()) {
+                        Customer c = it.next();
+                        if(c.getPhoneNumber().equals(phone)) {
+                            System.out.println("\n\n" + c.welcomeMessage());
+                            found = true;
+                            break;
+                        }
+                    }
+                    if(!found) {
+                        System.out.println("No customer found with that phone number.");
+                        break;
+                    }
+                }   
+
+                else if (input.equals("EXIT")) {
+                    running = false;
+                    return;
+                } 
+
+                else {
+                    System.out.println("Unknown option: " + input);
+                    continue;
+                }
+
+
+                System.out.println("1) View menu"); 
                 System.out.println("2) Place order");
                 System.out.println("3) Place reservation");
                 System.out.println("b) Back");
                 System.out.println("EXIT");
                 System.out.print("Choose an option: ");
 
-                String input = sc.nextLine();
-
-                switch (input.trim()) {
+                input = sc.nextLine();
+                switch (input) {
                     case "1": System.out.println("Showing restaurant menu..."); break;
                     case "2": System.out.println("Order placed successfully!"); break;
                     case "3": System.out.println("Reservation placed successfully"); break;
@@ -75,8 +135,11 @@ public abstract class UI {
             System.out.println();
             System.out.println("--- Employee ---");
             System.out.println("Please enter your Pin:\n");
+            System.out.println("Type 'b' for Back");
+            System.out.println("Type 'EXIT' to quit");
 
             String pin = sc.nextLine();
+
             boolean Login = false;
 
             while (!Login) {
@@ -88,12 +151,25 @@ public abstract class UI {
                     running = false;
                     return;
                 }
+                else if (pin.equals("b")) {
+                    return;
+                }
+
                 else {
                     System.out.println("Incorrect Pin. Please try again.");
                     pin = sc.nextLine();
                 }
             }
             System.out.println("1) View Menu\n 2) Change Menu\n b) Back");
+
+            String input = sc.nextLine();
+
+            switch (input.trim()) {
+                case "1": System.out.println("Showing restaurant menu..."); break; //Example
+                case "2": System.out.println("Changing restaurant menu..."); break;
+                case "EXIT": running = false; return;
+                default: System.out.println("Unknown option: " + input);
+            }
         }
     }
 }

@@ -1,14 +1,29 @@
 package app;
 
-import java.util.Scanner;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
+import Users.Customer;
+import Users.Manager;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 
 public class Main {
     Inventory inv = new Inventory();
     Database db = new Database();
     public static void main(String[] args){
+
+
+
+        List<Customer> customers = new ArrayList<>();
+        customers.add(new Customer("Nam Nguyen",  "999-999-9999",3));
+        customers.add(new Customer("John D",      "111-111-1111", 4));
+        customers.add(new Customer("Lisa R",  "222-222-2222",6));
+        Manager manager = new Manager("Admin", "000-000-0000", 1234);
+
+
+
         Scanner sc = new Scanner(System.in);
         boolean bomboclat = true;
         while(bomboclat) {
@@ -19,7 +34,7 @@ public class Main {
                 System.out.println();
                 System.out.println("Starting application UI");
                 System.out.println();
-                UI.runUI();
+                UI.runUI(customers);
                 break;
             }
             if(choice.equals("2")) {
