@@ -44,22 +44,24 @@ public class Main{
                 UI.runUI(db,inv);
                 break;
             }
-            if(choice.equals("2")) {
+            else if(choice.equals("2")) {
                 System.out.println();
                 System.out.println("Running unit tests...");
                 System.out.println();
                 UnitTest.runTests();
                 break;
             }
-            if(choice.equalsIgnoreCase("EXIT")) {
+            else if(choice.equalsIgnoreCase("EXIT")) {
                 System.out.println();
                 System.out.println("Goodbye.");
                 System.out.println();
                 break;
-            System.out.println("Invalid choice. Please enter 1, 2, or EXIT.");
-        }
+            }
+            else
+            {
+                System.out.println("Invalid choice. Please enter 1, 2, or EXIT.");
+            }
         sc.close();
+        }
     }
-}
-
 }
