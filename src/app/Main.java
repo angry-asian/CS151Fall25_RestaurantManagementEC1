@@ -1,6 +1,7 @@
 package app;
 
 import StorageUnits.Database;
+import StorageUnits.ExceededCapacityException;
 import StorageUnits.Inventory;
 import Users.Customer;
 import Users.Manager;
@@ -41,7 +42,12 @@ public class Main{
                 System.out.println();
                 System.out.println("Starting application UI");
                 System.out.println();
-                UI.runUI(db,inv);
+                try {
+                    UI.runUI(db, inv);
+                } 
+                catch (ExceededCapacityException e) {
+                    System.out.println("Exception: " + e.getMessage());
+                }
                 break;
             }
             else if(choice.equals("2")) {

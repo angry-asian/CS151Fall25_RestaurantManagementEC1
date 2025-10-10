@@ -10,10 +10,12 @@ public class Database implements Storage {
     private static Map<String, Manager> managers = new HashMap<>();
     private static Map<String, Customer> customers = new HashMap<>();
     private static Map<String, Order> orders = new HashMap<>();
+    private static Map<String, Double> catalog = new HashMap<>();
     private double totalRevenue = 0.0;
 
     public Database()
     {
+        initializeCatalog();
         initializeUsers();
     }
 
@@ -21,6 +23,12 @@ public class Database implements Storage {
     {
         managers.put("admin1", new Manager("admin1",12345));
         customers.put("999-999-9999", new Customer("Example User", "999-999-9999"));
+    }
+    private void initializeCatalog(){
+        catalog.put("Pizza", 12.99);
+        catalog.put("PBJ", 5.99);
+        catalog.put("Steak", 18.50);
+        catalog.put("Salad", 7.25);
     }
 
     public void addManager(String idVal, Manager manager)
