@@ -40,7 +40,6 @@ public class Manager extends User
         System.out.println("New Manager " + managerName + " added successfully! Welcome ");
     }
     
-    @Override
     public void processOrder(Order order, Inventory inv, Database db) {
         if(order==null)
         {
