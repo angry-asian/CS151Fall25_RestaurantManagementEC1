@@ -1,18 +1,32 @@
 package Users;
 public class Customer extends User {
 
+    private String email;
     private int orderCount;
 
 
-    public Customer(String name) 
+    public Customer(String name, String email) 
     {
         super(name);
+        this.email = email;
         this.orderCount = 0;
+
     }
+
+    public String getEmail()
+    {
+        return email;
+    }
+
 
     public boolean isReturningCustomer() 
     {
         return orderCount > 0;
+    }
+
+    public void incrementOrder()
+    {
+        orderCount++;
     }
 
     @Override
@@ -33,7 +47,7 @@ public class Customer extends User {
     }
     @Override
     public void processOrder() {
-        // implement
+        incrementOrder();
     }  
     
 }
