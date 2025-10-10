@@ -12,12 +12,15 @@ public class Inventory implements Storage {
     private int stockVal;
 
     public Inventory() {
+        initializeStock();
+        dailyRestock();
+    }
+    private void initializeStock(){
         stock.put("PBJ", 0);
         stock.put("Pizza", 0);
         stock.put("Steak", 0);
         stock.put("Salad", 0);
     }
-   
     @Override
     public void displayStorageInfo(){
         System.out.println("Current Stock count is: " + stockVal);
@@ -28,14 +31,13 @@ public class Inventory implements Storage {
         }
         System.out.println("Restocked food item by a count of 10");
     }
-    /** 
     public void stockClearAll(){
         stock.put("PBJ", 0);
         stock.put("Pizza", 0);
         stock.put("Steak", 0);
         stock.put("Salad", 0);  
     }
-    */
+
 
     /** 
     public void stockClear(){

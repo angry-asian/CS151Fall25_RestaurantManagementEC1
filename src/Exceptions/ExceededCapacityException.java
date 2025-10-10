@@ -1,4 +1,4 @@
-package StorageUnits;
+package Exceptions;
 
 public class ExceededCapacityException extends Exception {
     public ExceededCapacityException(String message)
