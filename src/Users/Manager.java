@@ -23,10 +23,16 @@ public class Manager extends User
     }
     @Override
     public void createUser() {
-        // implement
+        System.out.println("Manager account created for: " + getUserName());
     }
     @Override
     public void processOrder() {
-        // implement
+        System.out.println("Manager " + getUserName() + " is overseeing the order processing");
+    }
+
+    @Override
+    public String toString()
+    {
+        return "Manager[Name= " + getUserName() + ", Admin Pin= " + adminPIN + "]";
     }
 }

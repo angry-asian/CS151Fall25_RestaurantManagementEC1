@@ -22,6 +22,7 @@ public class Main{
         Scanner sc = new Scanner(System.in);
         boolean sixseven = true;
         while(sixseven) {
+            System.out.println("\n--- Restaurant Management System ---");
             System.out.println("Type 1 to Run App or type 'EXIT' to quit program.");
             System.out.print("Select: ");
             String choice = sc.nextLine().trim();
