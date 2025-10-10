@@ -5,7 +5,7 @@ import java.util.Map;
 
 import OrderSystem.Order;
 import Users.Customer;
-import Users.Admin;
+import Users.Manager;
 
 public final class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();

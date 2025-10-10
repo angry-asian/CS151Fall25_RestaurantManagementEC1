@@ -74,23 +74,26 @@ public abstract class UI {
         while (inEmployeeUser) {
             System.out.println();
             System.out.println("--- Employee ---");
-            System.out.println("Please select what type of employee you are:");
-            System.out.println("1) Server");
-            System.out.println("2) Manager");
-            System.out.println("b) Back");
-            System.out.println("EXIT");
-            System.out.print("Choose an option: ");
+            System.out.println("Please enter your Pin:\n");
 
-            String input = sc.nextLine();
+            String pin = sc.nextLine();
+            boolean Login = false;
 
-            switch (input.trim()) {
-                case "1": System.out.println("Welcome, Server"); break;
-                case "2": System.out.println("Welcome, Manager"); break;
-                case "b": case "B": inEmployeeUser = false; break;
-                case "EXIT": running = false; return;
-                default: System.out.println("Unknown option: " + input);
+            while (!Login) {
+                if (pin.equals("1234")) {
+                    Login = true;
+                    System.out.println("Welcome, Admin!");
+                } 
+                else if (pin.equals("EXIT")) {
+                    running = false;
+                    return;
+                }
+                else {
+                    System.out.println("Incorrect Pin. Please try again.");
+                    pin = sc.nextLine();
+                }
             }
+            System.out.println("1) View Menu\n 2) Change Menu\n b) Back");
         }
-
     }
 }
