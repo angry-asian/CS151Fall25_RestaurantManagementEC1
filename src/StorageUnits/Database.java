@@ -20,7 +20,7 @@ public class Database implements Storage {
     private void initializeUsers()
     {
         managers.put("admin1", new Manager("admin1",12345));
-        customers.put("something@gmail.com", new Customer("Example User", "example@gmail.com"));
+        customers.put("999-999-9999", new Customer("Example User", "999-999-9999"));
     }
 
     public void addManager(String idVal, Manager manager)
@@ -38,14 +38,14 @@ public class Database implements Storage {
             throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
         }
         else{
-            customers.put(cust.getEmail(), cust);
+            customers.put(cust.getPhoneNumber(), cust);
             System.out.println("Added customer: " + cust.getUserName());
         }
     }
 
-    public Customer getCustByEmail(String email)
+    public Customer getCustByPhone(String phone)
     {
-        return customers.get(email);
+        return customers.get(phone);
     }
 
     public void clearCustomers()
