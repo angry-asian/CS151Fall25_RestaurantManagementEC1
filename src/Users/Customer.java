@@ -9,11 +9,23 @@ public class Customer extends User {
         super(userName, phoneNumber);
         this.orderCount = 0;
     }
-
     @Override
-    public void welcomeMessage() 
-    {
-        System.out.println("Welcome, " + getName() + "! You placed: " + orderCount + " orders.");
+    public void createUser() {
+        // implement
+
     }
 
+    @Override
+    public void processOrder() {
+        // implement
+
+    }
+
+    private void cancelOrder(){
+        // implement
+    }
+    
+    private void addPhoneNum(){
+        // implement
+    }
 }
