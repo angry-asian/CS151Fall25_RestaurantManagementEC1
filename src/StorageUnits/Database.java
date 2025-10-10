@@ -22,6 +22,7 @@ public class Database implements Storage {
         System.out.println("Managers: " + managers.size());
         System.out.println("Customers: " + customers.size());
         System.out.println("Orders: " + orders.size());
+        System.out.println("Total Revenue: " + totalRevenue);
     }
 
     private void initializeUsers()
