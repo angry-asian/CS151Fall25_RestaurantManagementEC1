@@ -39,6 +39,8 @@ public class Manager extends User
 
         System.out.println("New Manager " + managerName + " added successfully! Welcome ");
     }
+    
+    @Override
     public void processOrder(Order order, Inventory inv, Database db) {
         if(order==null)
         {
@@ -74,9 +76,57 @@ public class Manager extends User
         }
     }
 
+    public void changePrice(Database db)
+    {
+        Scanner scnr = new Scanner(System.in);
+        System.out.println("Enter the food item name in order to change the price: ");
+        String itemName = scnr.nextLine();
+
+        System.out.println("Enter the new price: ");
+        double newPrice = Double.parseDouble(scnr.nextLine());
+
+        if(newPrice < 1.00 || newPrice>100.00)
+        {
+            System.out.println("Incorrect price allocation. Please ensure the price is between $1.00 and $100.00");
+            return;
+        }
+        try{
+            db.updateItemPrice(itemName,newPrice);
+            System.out.println("Yayy, price update for " + itemName + " new price is $" + newPrice);
+        }
+        catch (Exception e)
+        {
+            System.out.println("Oops, there was an error updating the price: " + e.getMessage());
+        }
+    }
+
+    public void increaseStock(Inventory inv)
+    {
+        Scanner scnr = new Scanner(System.in);
+        System.out.println("Enter the name of food item you want to restock: ");
+        String foodItem = scnr.nextLine();
+
+        System.out.println("Enter the quantity to add: ");
+        int addAmt = Integer.parseInt(scnr.nextLine());
+
+        if(addAmt <=0 || addAmt>100)
+        {
+            System.out.println("Invalid value. Please ensure value is between 1 and 100");
+            return;
+        }
+        inv.increaseStock(foodItem,addAmt);
+    }
+
+    @Override
+    public void processOrder()
+    {
+        System.out.println("Manager is certainly processing an order...");
+    }
+
     @Override
     public String toString()
     {
         return "Manager[Name= " + getUserName() + ", Admin Pin= " + adminPIN + "]";
     }
+
 }
