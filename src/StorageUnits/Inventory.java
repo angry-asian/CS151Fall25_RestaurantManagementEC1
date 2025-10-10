@@ -3,6 +3,10 @@ package StorageUnits;
 import java.util.HashMap;
 import java.util.Map;
 
+import OrderSystem.Order;
+import Users.Customer;
+import Users.Manager;
+
 public final class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
     private int stockVal;
@@ -19,7 +23,9 @@ public final class Inventory implements Storage {
         
     }
     public void dailyRestock(){
-        stockVal += 10;
+        for (String key : stock.keySet()) {
+            stock.put(key, stock.get(key) + 10);
+        }
         System.out.println("Restocked food item by a count of 10");
     }
     public void stockClearAll(){

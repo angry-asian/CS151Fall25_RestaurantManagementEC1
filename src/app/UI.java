@@ -8,7 +8,7 @@ public abstract class UI {
 
     private static boolean running = true;
 
-    public static void runUI( List<Customer> customers) {
+    public static void runUI() {
         Scanner sc = new Scanner(System.in);
         String msg = " ";
 
@@ -26,7 +26,7 @@ public abstract class UI {
             
             switch (input.trim()) {
                 case "1":
-                    customerUser(sc, customers);
+                    customerUser(sc);
                     break;
                 case "2":
                     employeeUser(sc);
@@ -47,7 +47,7 @@ public abstract class UI {
 
 
     
-    private static void customerUser(Scanner sc, List<Customer> customers) {
+    private static void customerUser(Scanner sc) {
             boolean inCustomerUser = true;
             while (inCustomerUser && running) {
                 System.out.println();

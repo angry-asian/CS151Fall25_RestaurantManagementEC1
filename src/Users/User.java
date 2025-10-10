@@ -1,28 +1,17 @@
 package Users;
+
 public abstract class User {
+    public String userName;
+    protected int userID;
 
-    private String name;
-    private String phoneNumber;
+    public User(){}
 
-  
-    public User(String name, String phoneNumber)
-    {
-        this.name = name;
-        this.phoneNumber = phoneNumber;
+    public User(String userName) {
+        this.userName = userName;
     }
-
-    public String welcomeMessage()
-    {
-        return "Welcome " + name + "!";
+    public String welcomeMessage(){
+        return "Welcome, " + this.userName + "!";
     }
-
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public String getName() {
-        return name;
-    }
-
+    abstract public void createUser();
+    abstract public void processOrder();
 }

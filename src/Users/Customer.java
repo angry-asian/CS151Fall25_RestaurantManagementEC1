@@ -4,17 +4,10 @@ public class Customer extends User {
     private int orderCount;
 
 
-    public Customer(String name, String phoneNumber) 
+    public Customer(String name) 
     {
-        super(name, phoneNumber);
+        super(name);
         this.orderCount = 0;
-    }
-
-
-    public Customer(String name, String phoneNumber, int orderCount) 
-    {
-        super(name, phoneNumber);
-        this.orderCount = orderCount;
     }
 
     public boolean isReturningCustomer() 
@@ -27,16 +20,20 @@ public class Customer extends User {
     {
         if(orderCount > 0)
         {
-            return("Welcome Back " + getName() + "!" + " You have placed " + orderCount + " orders with us.");
+            return("Welcome Back " + this.userName + "!" + " You have placed " + orderCount + " orders with us.");
         }
         else
         {
-            return("Welcome " + getName() + "!");
+            return("Welcome " + this.userName + "!");
         }
     }
-
-
-
-
-
+    @Override
+    public void createUser() {
+        // implement
+    }
+    @Override
+    public void processOrder() {
+        // implement
+    }  
+    
 }

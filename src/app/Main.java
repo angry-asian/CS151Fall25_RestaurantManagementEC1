@@ -16,11 +16,11 @@ public class Main {
 
 
 
-        List<Customer> customers = new ArrayList<>();
-        customers.add(new Customer("Nam Nguyen",  "999-999-9999",3));
-        customers.add(new Customer("John D",      "111-111-1111", 4));
-        customers.add(new Customer("Lisa R",  "222-222-2222",6));
-        Manager manager = new Manager("Admin", "000-000-0000", 1234);
+        //List<Customer> customers = new ArrayList<>();
+        //customers.add(new Customer("Nam Nguyen",  "999-999-9999",3));
+        //customers.add(new Customer("John D",      "111-111-1111", 4));
+        //customers.add(new Customer("Lisa R",  "222-222-2222",6));
+        //Manager manager = new Manager("Admin", "000-000-0000", 1234);
 
 
 
