@@ -3,11 +3,14 @@ package OrderSystem;
 import java.util.HashMap;
 import java.util.Scanner;
 
+import javax.xml.crypto.Data;
+
 import StorageUnits.Database;
+import StorageUnits.FoodItem;
 
 public final class OrderCheckout implements Comparable<OrderCheckout> {
     public String orderingCustName;
-    public HashMap<String, Integer> orderItems;
+    public HashMap<FoodItem, Integer> orderItems;
     public int orderID;
     private static int totalOrderCount = 0;
 
@@ -31,32 +34,37 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
 
             }
             else{
-                System.out.println("1) Add item to order"); 
-                System.out.println("2) Place order");
+                System.out.println("How would you like to proceed? (Enter an option number)");
+                System.out.println("1) Place order"); 
+                System.out.println("2) Add item to order");
                 System.out.println("3) Change item quantity");
                 System.out.println("4) Remove item");
                 System.out.println("5) Clear cart");
                 System.out.println("EXIT");
-                System.out.print("Choose an option: ");
 
                 String input = sc.nextLine();
                 input = input.toLowerCase();
                 switch (input) {
                     case "1": // TEMPORARY
-                        System.out.println("Item Added"); 
-                        break;
-                    case "2": // TEMPORARY
-                        System.out.println("Order placed successfully! Thank you for your purchase. Here is your reciept"); 
+                        System.out.println("Order placed successfully! Thank you for your purchase. Here is your receipt"); 
                         System.out.println(buildReceipt());
                         break;
-                    case "3": // TEMPORARY
-                        System.out.println("Item quantity changed"); 
+                    case "2":
+                        FoodItem item = promptValidFoodItem("Provide the name of the item you would like to add to order:", sc);
+                        int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc); // RESOLVE DEPENDENCY
+                        addToOrder(item, quantity);
                         break;
-                    case "4": // TEMPORARY
-                        System.out.println("Item removed"); 
+                    case "3":
+                        item = promptValidFoodItem("Provide the name of the item you would like to change quantity of:", sc);
+                        quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc); // RESOLVE DEPENDENCY
+                        setQuantity(item, quantity);
                         break;
-                    case "5": // TEMPORARY
-                        System.out.println("Cart cleared"); 
+                    case "4":
+                        item = promptValidFoodItem("Provide the name of the item you would like to remove from the order:", sc);
+                        removeFromOrder(item);
+                        break;
+                    case "5":
+                        clearOrder();
                         break;
                     case "exit": 
                         throw new UserExitException(); //TO IMPLEMENT
@@ -65,30 +73,49 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
                         System.out.println("Unknown option: '" + input + "'. Please enter a valid option");
                 }
             }
+        }
+    }
+
+    private FoodItem promptValidFoodItem(String message, Scanner sc) {
+        boolean invalidItem = true;
+        while(invalidItem){
+            System.out.println(message);
+            String input = sc.nextLine();
+            FoodItem item = Database.checkValidFood(input); // NEED TO RESOLVE DEPENDENCY
+            if(item != null){
+                return item;
+            }
+            else{
+                System.out.println("Food Item entered is not on the menu. Please input again.");
             }
         }
     }
 
-    private boolean itemInOrder(String foodItem){
-        return orderItems.containsKey(foodItem);
+    private boolean itemInOrder(FoodItem item){
+        return orderItems.containsKey(item);
     }
 
-    public void addToOrder(String foodItem, int quantity){
-        if(!orderItems.containsKey(foodItem)){
-            orderItems.put(foodItem, quantity);
+    public void addToOrder(FoodItem item, int quantity){
+        if(!itemInOrder(item)){
+            orderItems.put(item, quantity);
         }
         else{
-            orderItems.replace(foodItem, orderItems.get(foodItem)+quantity);
+            orderItems.replace(item, orderItems.get(item)+quantity);
         }
     }
 
-    public void setQuantity(String foodItem, int quantity){
-        orderItems.replace(foodItem, quantity);
+    public void setQuantity(FoodItem item, int quantity){
+        if(itemInOrder(item)){
+            orderItems.replace(item, quantity);
+        }
+        else{
+            System.out.println("Item has not been previously added in the cart");
+        }
     }
 
-    public void removeFromOrder(String foodItem){
-        if(!orderItems.containsKey(foodItem)){
-            orderItems.remove(foodItem);
+    public void removeFromOrder(FoodItem item){
+        if(itemInOrder(item)){
+            orderItems.remove(item);
         }
         else{
             System.out.println("Item to be removed is not in the cart");
@@ -97,19 +124,38 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
 
     public void clearOrder(){
         orderItems = new HashMap<>();
+        System.out.println("Cart successfully cleared");
     }
+
+// Viewing Order Methods
 
     public String buildReceipt(){
         // TO IMPLEMENT
     }
 
     public void viewOrder(){
-        // TO IMPLEMENT
+        if(orderItems.isEmpty()) {
+            System.out.println("Your order is empty.");
+            return;
+        }
+    
+        System.out.println("===== Order #" + orderID + " for " + orderingCustName + " =====");
+    
+        for (FoodItem currItem : orderItems.keySet()) {
+            int quantity = orderItems.get(currItem);
+    
+            String itemAndCost = currItem.nameAndCost();
+    
+            System.out.println(itemAndCost);
+            System.out.println("\tQuantity: " + quantity);
+        }
     }
 
     public String toString(){
         // TO IMPLEMENT
     }
+
+// Cost Calculation Methods
 
     public double calculateSubtotal(){
         // Dependent on Inventory
@@ -139,6 +185,8 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
         return orderID - otherOrder.getOrderID();
     }
 
+// Getters
+
     public static int getTotalOrderCount(){
         return totalOrderCount;
     }
@@ -150,12 +198,5 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
     public String getOrderingCustName() {
         return orderingCustName;
     }
-
-    // Thank you for shopping with us
-    // confirmation of order -> printing reciept 
-    // After tax gets printed to user, but before tax is stored for revenue
-    // Add discount
-    // order id
-
 }
 
