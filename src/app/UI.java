@@ -131,7 +131,7 @@ public abstract class UI {
 
             System.out.println("1) View menu");
             System.out.println("2) Place order");
-            System.out.println("3) Place reservation");
+            System.out.println("3) Delete Account");
             System.out.println("b) Back");
             System.out.println("EXIT");
             System.out.print("Choose an option: ");
@@ -161,8 +161,12 @@ public abstract class UI {
                     System.out.println("Order placed successfully!");
                     break;
                 case "3":
-                    System.out.println("Reservation placed successfully");
-                    break;
+                    System.out.println("\nConfirm Account Deletion. Type 'y' to confirm: ");
+                    String confirmation = sc.nextLine();
+                    if(confirmation.equals("y"))
+                    {
+                        System.out.println("Account deleted");
+                    }
                 case "b":
                     inCustomerUser = false;
                     break;

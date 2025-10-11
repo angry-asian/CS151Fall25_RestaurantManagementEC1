@@ -1,6 +1,5 @@
 package Users;
 
-import OrderSystem.Order;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
 
@@ -24,7 +23,7 @@ public abstract class User {
         return userName;
     }
 
-    abstract public void createUser();
+    abstract public boolean deleteUser(Database db);
     abstract public void processOrder(Inventory inv, Database db);
 
     public String welcomeMessage(){

@@ -44,8 +44,21 @@ public class Customer extends User {
 
 
     @Override
-    public void createUser() {
-        System.out.println("Customer created: " + getUserName());
+    public boolean deleteUser(Database db) {
+        boolean removed = db.removeCustomerByPhone(getPhoneNumber());
+        if (removed) {
+            System.out.println("Succesfully Delete");
+        } else {
+            System.out.println("Unsuccessful Delete");
+        }
+        return removed;
+    }
+
+    public void updatePhoneNumber(String newPhone) {
+        if (newPhone == null || newPhone.trim().isEmpty()) {
+            throw new IllegalArgumentException("Phone number cannot be empty.");
+        }
+        this.phone = newPhone;
     }
     @Override
     public void processOrder(Inventory inv, Database db) {
