@@ -224,5 +224,14 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
     public String getOrderingCustName() {
         return orderingCustName;
     }
+    private void cancelOrder(){
+        
+    }
+    @Override
+    public String toString()
+    {
+        return "IDK, bomboclat"; // temporary
+    }
+
 }
 

@@ -9,40 +9,46 @@ import Users.Manager;
 
 public class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
-    private int stockVal;
 
     public Inventory() {
+        initializeStock();
+        restock();
+    }
+    private void initializeStock(){
         stock.put("PBJ", 0);
         stock.put("Pizza", 0);
         stock.put("Steak", 0);
         stock.put("Salad", 0);
     }
-   
     @Override
     public void displayStorageInfo(){
-        System.out.println("Current Stock count is: " + stockVal);
+        System.out.println("Current Stock count is: ");
     }
-    public void dailyRestock(){
+    public void restock(){
         for (String key : stock.keySet()) {
             stock.put(key, stock.get(key) + 10);
         }
         System.out.println("Restocked food item by a count of 10");
     }
-    /** 
     public void stockClearAll(){
-        stock.put("PBJ", 0);
-        stock.put("Pizza", 0);
-        stock.put("Steak", 0);
-        stock.put("Salad", 0);  
+        for (String key : stock.keySet()) {
+            stock.put(key, 0);
+        }
+        System.out.println("All Stock entirely cleared");
     }
-    */
 
-    /** 
-    public void stockClear(){
-        stockVal = 0;
-        System.out.println("Stock entirely cleared");
+    public void stockClear(String key){ 
+        if (!stock.containsKey(key))
+        {
+            System.out.println("Item " + key + "does not exist.");
+            return;
+        }
+        else{
+            stock.put(key, 0);
+            System.out.println(key + " Stock entirely cleared");
+        }
     }
-    */
+
 
     public void increaseStock(String item, int addAmount)
     {
@@ -52,7 +58,7 @@ public class Inventory implements Storage {
             current = stock.get(item);
         }
         stock.put(item,current+addAmount);
-        System.out.println("Increased " + item + "stock by " + addAmount);
+        //System.out.println("Increased " + item + "stock by " + addAmount);
     }
 
     public void decreaseStock(String item, int amountDec){
@@ -69,7 +75,7 @@ public class Inventory implements Storage {
         }
 
         stock.put(item, current-amountDec);
-        System.out.println("Decreased " + item + "stock by " + amountDec);
+        //System.out.println("Decreased " + item + "stock by " + amountDec);
     }
 
     public int getStock(String item)

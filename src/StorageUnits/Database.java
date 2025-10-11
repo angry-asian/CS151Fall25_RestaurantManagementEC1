@@ -1,5 +1,6 @@
 package StorageUnits;
 
+import Exceptions.ExceededCapacityException;
 import OrderSystem.Order;
 import Users.Customer;
 import Users.Manager;
@@ -10,26 +11,34 @@ public class Database implements Storage {
     private static Map<String, Manager> managers = new HashMap<>();
     private static Map<String, Customer> customers = new HashMap<>();
     private static Map<String, Order> orders = new HashMap<>();
+    private static Map<String, Double> catalog = new HashMap<>();
     private double totalRevenue = 0.0;
 
     public Database()
     {
+        initializeCatalog();
         initializeUsers();
+    }
+
+    public Map<String, Double> getCatalog() {
+    return catalog;
     }
 
     private void initializeUsers()
     {
-        managers.put("admin1", new Manager("admin1",12345));
+        managers.put("johnd", new Manager("johnd",12345));
         customers.put("999-999-9999", new Customer("Example User", "999-999-9999"));
+    }
+    private void initializeCatalog(){
+        catalog.put("Pizza", 12.99);
+        catalog.put("PBJ", 5.99);
+        catalog.put("Steak", 18.50);
+        catalog.put("Salad", 7.25);
     }
 
     public void addManager(String idVal, Manager manager)
     {
         managers.put(idVal, manager);
-    }
-    public Manager getManagerWithID(String idVal)
-    {
-        return managers.get(idVal);
     }
 
     public void addCustomer(Customer cust) throws ExceededCapacityException{
@@ -48,6 +57,17 @@ public class Database implements Storage {
         return customers.get(phone);
     }
 
+    public Manager getManagerByUsername(String username) 
+    {
+        return managers.get(username);
+    }
+
+    public boolean verifyManagerCredentials(String username, int pin) 
+    {
+        Manager m = managers.get(username);
+        return m != null && m.verifyPIN(pin);
+    }
+
     public void clearCustomers()
     {
         customers.clear();
@@ -57,6 +77,17 @@ public class Database implements Storage {
     public void clearAdmins(){
         managers.clear();
         System.out.println("All the admins are cleared from the database.");
+    }
+
+    public void updateItemPrice(String itemName, double priceNew)
+    {
+        if(!catalog.containsKey(itemName))
+        {
+            throw new IllegalArgumentException("Item does not exist in the catalog: " + itemName);
+        }
+        else{
+            catalog.put(itemName,priceNew);
+        }
     }
 
     public void updateRevenue(double amtVal){
