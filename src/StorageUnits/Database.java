@@ -1,12 +1,11 @@
 package StorageUnits;
 
+import Exceptions.ExceededCapacityException;
 import OrderSystem.Order;
 import Users.Customer;
 import Users.Manager;
 import java.util.HashMap;
 import java.util.Map;
-
-import Exceptions.ExceededCapacityException;
 
 public class Database implements Storage {
     private static Map<String, Manager> managers = new HashMap<>();
@@ -27,7 +26,7 @@ public class Database implements Storage {
 
     private void initializeUsers()
     {
-        managers.put("admin1", new Manager("admin1",12345));
+        managers.put("johnd", new Manager("johnd",12345));
         customers.put("999-999-9999", new Customer("Example User", "999-999-9999"));
     }
     private void initializeCatalog(){
@@ -40,10 +39,6 @@ public class Database implements Storage {
     public void addManager(String idVal, Manager manager)
     {
         managers.put(idVal, manager);
-    }
-    public Manager getManagerWithID(String idVal)
-    {
-        return managers.get(idVal);
     }
 
     public void addCustomer(Customer cust) throws ExceededCapacityException{
@@ -60,6 +55,17 @@ public class Database implements Storage {
     public Customer getCustByPhone(String phone)
     {
         return customers.get(phone);
+    }
+
+    public Manager getManagerByUsername(String username) 
+    {
+        return managers.get(username);
+    }
+
+    public boolean verifyManagerCredentials(String username, int pin) 
+    {
+        Manager m = managers.get(username);
+        return m != null && m.verifyPIN(pin);
     }
 
     public void clearCustomers()

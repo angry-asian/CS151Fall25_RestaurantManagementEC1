@@ -1,26 +1,31 @@
 package app;
 
-import Users.Customer;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Scanner;
-
 import Exceptions.ExceededCapacityException;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
 import Users.Customer;
 import Users.Manager;
-import OrderSystem.Order;
-import OrderSystem.OrderCheckout;
+import java.util.Map;
+import java.util.Scanner;
 
 public abstract class UI {
 
     private static boolean running = true;
-    private static List<Customer> customers = new ArrayList<>();
+
+        private static void menuDisplay(Inventory inv, Map<String, Double> catalog)
+    {
+        System.out.println("\n----- Restaurant menu -----");
+        System.out.printf("%-10s | %-6s | %-5s\n","Item", "Price", "Stock");
+        System.out.println("----------------------------");
+        for(String itemVal: catalog.keySet())
+        {
+            double price = catalog.get(itemVal);
+            int stock = inv.getStock(itemVal);
+            System.out.printf("%-10s | $%-5.2f | %-5d\n",itemVal,price,stock);
+        }
+        System.out.println();
+        
+    }
 
     public static void runUI(Database db, Inventory inv) throws ExceededCapacityException {
         Map<String, Double> catalog = db.getCatalog();
@@ -46,7 +51,7 @@ public abstract class UI {
                     customerUser(sc, db, inv, catalog);
                     break;
                 case "2":
-                    employeeUser(sc);
+                    employeeUser(sc, db, inv, catalog);
                     break;
                 case "EXIT":
                 case "exit":
@@ -83,7 +88,6 @@ public abstract class UI {
                     String phone = sc.nextLine();
 
                     Customer newCustomer = new Customer(name, phone);
-                    customers.add(newCustomer);
                     db.addCustomer(newCustomer);
 
                     System.out.println("\n" + newCustomer.welcomeMessage());
@@ -160,58 +164,86 @@ public abstract class UI {
         }
     }
 
-    private static void menuDisplay(Inventory inv, Map<String, Double> catalog)
-    {
-        System.out.println("\n----- Restaurant menu -----");
-        System.out.printf("%-10s | %-6s | %-5s\n","Item", "Price", "Stock");
-        System.out.println("----------------------------");
-        for(String itemVal: catalog.keySet())
-        {
-            double price = catalog.get(itemVal);
-            int stock = inv.getStock(itemVal);
-            System.out.printf("%-10s | $%-5.2f | %-5d\n",itemVal,price,stock);
-        }
-        System.out.println();
-        
-    }
 
-    private static void employeeUser(Scanner sc) {
+
+    private static void employeeUser(Scanner sc, Database db, Inventory inv, Map<String, Double> catalog) throws ExceededCapacityException
+    {
         boolean inEmployeeUser = true;
         while (inEmployeeUser) {
             System.out.println();
             System.out.println("--- Employee ---");
-            System.out.println("Please enter your Pin:\n");
-            System.out.println("Type 'b' for Back");
-            System.out.println("Type 'EXIT' to quit");
+            System.out.println("Please enter your Username:\n");
+            System.out.println("Type 'b' for Back, 'EXIT' to quit \n");
 
-            String pin = sc.nextLine();
 
             boolean Login = false;
+            while (!Login && running) {
+                System.out.print("Username: ");
+                String username = sc.nextLine().trim();
 
-            while (!Login) {
-                if (pin.equals("1234")) {
-                    Login = true;
-                    System.out.println("Welcome, Admin!");
+                if (username.equalsIgnoreCase("EXIT")) { 
+                    running = false; 
+                    return; 
+                }
+                if (username.equalsIgnoreCase("b")) { 
+                    inEmployeeUser = false; 
+                    break; 
+                }
+
+                Manager user = db.getManagerByUsername(username);
+                if (user == null) {
+                    System.out.println("Username unmatch.");
+                    continue; 
+                }
+
+            while (!Login && running) {
+                System.out.print("PIN: ");
+                String pin = sc.nextLine().trim();
+                if (pin.equals("b")) {
+                    inEmployeeUser = false;
+                    break;
                 } else if (pin.equals("EXIT")) {
                     running = false;
                     return;
-                } else if (pin.equals("b")) {
-                    return;
-                } else {
-                    System.out.println("Incorrect Pin. Please try again.");
-                    pin = sc.nextLine();
+
+                }     
+                int pinVal;
+
+                try {
+                    pinVal = Integer.parseInt(pin);
+                } catch (NumberFormatException e) {
+                    System.out.println("PIN must be digits only.");
+                    continue;
+                }
+                
+                if (db.verifyManagerCredentials(username, pinVal))
+                {
+                    Manager m = db.getManagerByUsername(username);
+                    System.out.println("\n" + m.welcomeMessage());
+                    Login = true;
+                    break;
+                }
+                else{
+                    System.out.println("Incorrect PIN. Please try again.");
                 }
             }
-            System.out.println("1) View Menu\n 2) Change Menu\n b) Back");
+        }
+
+            System.out.println("1) View Menu\n2) Change Menu\n3) View Inventory\n4) View Orders\nb) Back\nEXIT");
 
             String input = sc.nextLine();
-
             switch (input.trim()) {
                 case "1":
-                    System.out.println("Showing restaurant menu...");
+                    menuDisplay(inv, catalog);
                     break; 
                 case "2":
                     System.out.println("Changing restaurant menu...");
+                    break;
+                case "3":
+                    System.out.println("Viewing inventory...");
+                    break;
+                case "4":
+                    System.out.println("Viewing orders...");
                     break;
                 case "EXIT":
                     running = false;

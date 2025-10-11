@@ -1,9 +1,9 @@
 package Users;
 
-import java.util.Scanner;
+import OrderSystem.Order;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
-import OrderSystem.Order;
+import java.util.Scanner;
 
 public class Manager extends User 
 {
@@ -23,8 +23,9 @@ public class Manager extends User
 
     public boolean verifyPIN(int inputPIN) 
     {
-        return this.adminPIN == inputPIN;
+        return inputPIN == adminPIN;
     }
+
     @Override
     public void createUser() {
         Scanner scnr = new Scanner(System.in);
