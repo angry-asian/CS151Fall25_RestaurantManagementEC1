@@ -3,10 +3,6 @@ package StorageUnits;
 import java.util.HashMap;
 import java.util.Map;
 
-import OrderSystem.Order;
-import Users.Customer;
-import Users.Manager;
-
 public class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
 
@@ -23,6 +19,9 @@ public class Inventory implements Storage {
     @Override
     public void displayStorageInfo(){
         System.out.println("Current Stock count is: ");
+        for (String key : stock.keySet()) {
+            System.out.println(key + ": " + stock.get(key));
+        }
     }
     public void restock(){
         for (String key : stock.keySet()) {

@@ -54,7 +54,6 @@ public abstract class UI {
                     employeeUser(sc, db, inv, catalog);
                     break;
                 case "EXIT":
-                case "exit":
                     running = false;
                     break;
                 default:
@@ -74,7 +73,7 @@ public abstract class UI {
             System.out.println("--- Customer ---");
             System.out.println("1) New Customer");
             System.out.println("2) Returning Customer");
-            System.out.println("EXIT");
+            System.out.println("Type 'EXIT' to quit\n");
             System.out.print("Choose an option: ");
 
             String input = sc.nextLine();
@@ -84,8 +83,20 @@ public abstract class UI {
                     System.out.print("Enter your name: ");
                     String name = sc.nextLine();
 
-                    System.out.print("Enter your phone number: ");
+                    System.out.print("Enter your phone number: (###-###-####): ");
                     String phone = sc.nextLine();
+
+                    if (name == "EXIT" || phone == "EXIT") 
+                    {
+                       running = false;
+                       return; 
+                    }
+
+                    else if (db.getCustByPhone(phone) != null)
+                    {
+                        System.out.println("Customer already exists");
+                        continue;
+                    }
 
                     Customer newCustomer = new Customer(name, phone);
                     db.addCustomer(newCustomer);
@@ -166,85 +177,130 @@ public abstract class UI {
 
 
 
-    private static void employeeUser(Scanner sc, Database db, Inventory inv, Map<String, Double> catalog) throws ExceededCapacityException
-    {
+
+    private static void employeeUser(Scanner sc, Database db, Inventory inv, Map<String, Double> catalog) throws ExceededCapacityException {
         boolean inEmployeeUser = true;
-        while (inEmployeeUser) {
-            System.out.println();
-            System.out.println("--- Employee ---");
-            System.out.println("Please enter your Username:\n");
-            System.out.println("Type 'b' for Back, 'EXIT' to quit \n");
+        boolean loggedIn = false;
 
+        while (inEmployeeUser && running) {
+            if (!loggedIn) {
+                System.out.println();
+                System.out.println("--- Employee ---");
+                System.out.println("Please enter your Username:\n");
+                System.out.println("Type 'b' for Back, 'EXIT' to quit \n");
 
-            boolean Login = false;
-            while (!Login && running) {
                 System.out.print("Username: ");
                 String username = sc.nextLine().trim();
 
-                if (username.equalsIgnoreCase("EXIT")) { 
-                    running = false; 
-                    return; 
+                if (username.equalsIgnoreCase("EXIT")) {
+                    running = false;
+                    return;
                 }
-                if (username.equalsIgnoreCase("b")) { 
-                    inEmployeeUser = false; 
-                    break; 
+                if (username.equalsIgnoreCase("b")) {
+                    inEmployeeUser = false;
+                    continue;
                 }
 
                 Manager user = db.getManagerByUsername(username);
                 if (user == null) {
-                    System.out.println("Username unmatch.");
-                    continue; 
-                }
-
-            while (!Login && running) {
-                System.out.print("PIN: ");
-                String pin = sc.nextLine().trim();
-                if (pin.equals("b")) {
-                    inEmployeeUser = false;
-                    break;
-                } else if (pin.equals("EXIT")) {
-                    running = false;
-                    return;
-
-                }     
-                int pinVal;
-
-                try {
-                    pinVal = Integer.parseInt(pin);
-                } catch (NumberFormatException e) {
-                    System.out.println("PIN must be digits only.");
+                    System.out.println("\nUsername unmatch!!!");
                     continue;
                 }
-                
-                if (db.verifyManagerCredentials(username, pinVal))
-                {
-                    Manager m = db.getManagerByUsername(username);
-                    System.out.println("\n" + m.welcomeMessage());
-                    Login = true;
-                    break;
+
+                while (!loggedIn && running) {
+                    System.out.print("PIN: ");
+                    String pin = sc.nextLine().trim();
+
+                    if (pin.equalsIgnoreCase("b")) {
+                        inEmployeeUser = false;
+                        break;
+                    } else if (pin.equalsIgnoreCase("EXIT")) {
+                        running = false;
+                        return;
+                    }
+
+                    int pinVal;
+                    try {
+                        pinVal = Integer.parseInt(pin);
+                    } catch (NumberFormatException e) {
+                        System.out.println("PIN must be digits only.");
+                        continue;
+                    }
+
+                    if (db.verifyManagerCredentials(username, pinVal)) {
+                        System.out.println("\n" + user.welcomeMessage());
+                        loggedIn = true;
+                    } else {
+                        System.out.println("Incorrect PIN. Please try again.");
+                    }
                 }
-                else{
-                    System.out.println("Incorrect PIN. Please try again.");
+
+                if (!inEmployeeUser || !running) {
+                    continue;
+                }
+
+                if (loggedIn) {
+                    continue;
                 }
             }
-        }
 
-            System.out.println("1) View Menu\n2) Change Menu\n3) View Inventory\n4) View Orders\nb) Back\nEXIT");
-
-            String input = sc.nextLine();
-            switch (input.trim()) {
+            System.out.println("1) View Menu   2) Change Menu    3) View Inventory   4) View Orders   b) Back    e) EXIT     Choose an option: ");
+            System.out.print("Option: ");
+            String input = sc.nextLine().trim();
+            switch (input) {
                 case "1":
                     menuDisplay(inv, catalog);
-                    break; 
+                    break;
                 case "2":
                     System.out.println("Changing restaurant menu...");
                     break;
                 case "3":
-                    System.out.println("Viewing inventory...");
+                    System.out.println("\n");
+                    inv.displayStorageInfo();
+
+                    boolean inInventory = true;
+                    while (inInventory && running) {
+                        System.out.println("\n1) Restock Inventory   b) Back   EXIT");
+                        System.out.print("Choose an option: ");
+                        String inventoryInput = sc.nextLine().trim();
+                        switch (inventoryInput) {
+                            case "1":
+                                System.out.println("\nWhich item to restock?");
+                                String item = sc.nextLine().trim();
+                                System.out.println("\nHow many to add?");
+                                String amtStr = sc.nextLine().trim();
+
+                                int amount;
+                                try {
+                                    amount = Integer.parseInt(amtStr);
+                                } catch (NumberFormatException e) {
+                                    System.out.println("Invalid amount. Please enter a number.");
+                                    continue;
+                                }
+                                inv.increaseStock(item, amount);
+                                System.out.println("Restocked " + amount + " of " + item + "\n");
+                                inv.displayStorageInfo();
+
+                                break;
+                            case "b":
+                                inInventory = false;
+                                break;
+                            case "EXIT":
+                                running = false;
+                                return;
+                            default:
+                                System.out.println("Unknown option: " + inventoryInput);
+                        }
+                    }
+
                     break;
                 case "4":
                     System.out.println("Viewing orders...");
                     break;
+                case "b":
+                    inEmployeeUser = false;
+                    break;
+                case "e":
                 case "EXIT":
                     running = false;
                     return;
@@ -253,4 +309,5 @@ public abstract class UI {
             }
         }
     }
+
 }

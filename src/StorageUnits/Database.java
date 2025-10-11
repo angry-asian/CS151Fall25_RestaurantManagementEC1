@@ -27,7 +27,7 @@ public class Database implements Storage {
     private void initializeUsers()
     {
         managers.put("johnd", new Manager("johnd",12345));
-        customers.put("999-999-9999", new Customer("Example User", "999-999-9999"));
+        customers.put("999-999-9999", new Customer("Example User", "999-999-9999", 3 ));
     }
     private void initializeCatalog(){
         catalog.put("Pizza", 12.99);

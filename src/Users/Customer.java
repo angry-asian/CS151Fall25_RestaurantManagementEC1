@@ -13,6 +13,15 @@ public class Customer extends User {
 
     }
 
+    public Customer(String name, String phoneNum, int orderCount) 
+    {
+        super(name);
+        this.phone = phoneNum;
+        this.orderCount = orderCount;
+
+    }
+
+
     public String getPhoneNumber()
     {
         return phone;
