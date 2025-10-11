@@ -43,7 +43,7 @@ public class UnitTest {
     }
 
     @Test
-    void tesPriceUpdate()
+    void testPriceUpdate()
     {
         FoodItem itemVal = new FoodItem("Pizza", "With Pepperoni toppings", 12.0);
         itemVal.updatePrice(18.0);
