@@ -24,6 +24,10 @@ public final class OrderCheckout {
     }
 
     public Order createOrder(Customer orderingCust) throws IllegalAccessException {
+        if (orderingCust == null) {
+            throw new IllegalArgumentException("Customer is null.");
+        }
+        this.orderingCust = orderingCust;
         Order order = new Order(calculateTotal(), orderingCust, new HashMap<>(getOrderItems()));
         getOrderItems().clear();
         this.finalOrderCost = 0;

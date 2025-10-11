@@ -1,6 +1,8 @@
 package StorageUnits;
 
 import Exceptions.ExceededCapacityException;
+import Exceptions.InvalidValueException;
+import Exceptions.MissingUserException;
 import OrderSystem.Order;
 import Users.Customer;
 import Users.Manager;
@@ -60,12 +62,18 @@ public class Database implements Storage {
         }
     }
 
-    public boolean removeCustomerByPhone(String phone) 
+    public boolean removeCustomerByPhone(String phone) throws MissingUserException
     {
+        if (customers.remove(phone) == null) {
+            throw new MissingUserException("No customer with phone: " + phone);
+        }
         return customers.remove(phone) != null;
     }
-    public boolean removeManagerByUsername(String username) 
+    public boolean removeManagerByUsername(String username) throws MissingUserException
     {
+        if (managers.remove(username) == null) {
+            throw new MissingUserException("No manager with username: " + username);
+        }  
         return managers.remove(username) != null;
     }
     
@@ -156,20 +164,24 @@ public class Database implements Storage {
         return inCatalog;
     }
 
-    public void updateItemPrice(String itemName, double priceNew) throws Exception
+    public void updateItemPrice(String itemName, double priceNew) throws InvalidValueException
     {
-        if(Database.itemInCatalog(itemName) != null)
-        {
-            throw new IllegalArgumentException("Item does not exist in the catalog: " + itemName);
+        if (itemName == null || itemName.trim().isEmpty()) {
+            throw new InvalidValueException("Item name cannot be empty.");
         }
-        else{
-            for(FoodItem currItem: catalog){
-                if(currItem.sameName(itemName)){
-                    currItem.updatePrice(priceNew);
-                }
+        if (priceNew < 0) {
+            throw new InvalidValueException("Price must be >= 0.");
+        }
+
+        String target = itemName.trim();
+
+        for(FoodItem currItem: catalog){
+            if(currItem.getName().equalsIgnoreCase(target)){
+                currItem.updatePrice(priceNew);
+                return;
             }
-            System.out.println("Updated the " + itemName + " price to $" + priceNew);
         }
+        throw new InvalidValueException("Item does not exist in the catalog: " + itemName);
     }
 
     //Revenue

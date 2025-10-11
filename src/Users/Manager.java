@@ -32,8 +32,14 @@ public class Manager extends User
 
     @Override
     public void deleteUser(Database db) {
-        System.out.println("Manager: " + userName + " has been deleted");
-        db.removeManagerByUsername(userName);
+        try {
+            System.out.println("Manager: " + userName + " has been deleted");
+            db.removeManagerByUsername(userName);
+        } catch (Exceptions.MissingUserException e) {
+            System.out.println("Delete failed: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Delete failed: unexpected error.");
+        }
     }
     
     @Override

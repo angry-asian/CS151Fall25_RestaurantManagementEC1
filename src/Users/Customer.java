@@ -1,6 +1,7 @@
 package Users;
 
 import Exceptions.ExceededCapacityException;
+import Exceptions.MissingUserException;
 import OrderSystem.Order;
 import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
@@ -52,8 +53,16 @@ public class Customer extends User {
 
     @Override
     public void deleteUser(Database db) {
-        System.out.println("Customer: " + userName + " has been deleted");
-        db.removeCustomerByPhone(phone);
+        try{
+            System.out.println("Customer: " + userName + " has been deleted");
+            db.removeCustomerByPhone(phone);
+        }
+        catch(Exceptions.MissingUserException e){
+            System.out.println("Delete failed: " + e.getMessage());
+        }
+        catch (Exception e) {
+            System.out.println("Delete failed: unexpected error.");
+        }
     }
 
     public void updatePhoneNumber(String newPhone) {
