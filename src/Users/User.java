@@ -30,9 +30,4 @@ public abstract class User {
     public String welcomeMessage(){
         return "Welcome, " + this.userName + "!";
     }
-
-    public void processOrder(Order order, Inventory inv, Database db) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'processOrder'");
-    }
 }
