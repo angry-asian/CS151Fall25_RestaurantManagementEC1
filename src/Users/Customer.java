@@ -1,7 +1,6 @@
 package Users;
 
 import Exceptions.ExceededCapacityException;
-import Exceptions.MissingUserException;
 import OrderSystem.Order;
 import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
