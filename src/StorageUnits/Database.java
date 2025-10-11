@@ -177,16 +177,14 @@ public class Database implements Storage {
             System.out.println("An unepxected error occured during the update of the revenue" + e.getMessage());
         }
     }
-
+    public void recordOrderHistory(String userName, Order order){
+        completedOrders.put(userName,order);
+    }
+    
     public double getTotalRevenue()
     {
         return totalRevenue;
     }
-
-    public void recordOrderHistory(String userName, Order order){
-        completedOrders.put(userName, order);
-    }
-    
     // Stock
     public void increaseStock(String itemName, int amount)
     {
