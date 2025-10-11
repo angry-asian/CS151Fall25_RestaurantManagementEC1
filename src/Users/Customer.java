@@ -1,5 +1,7 @@
 package Users;
 
+import OrderSystem.Order;
+import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
 
@@ -65,10 +67,24 @@ public class Customer extends User {
         this.phone = newPhone;
     }
     @Override
-    public void processOrder(Inventory inv, Database db) {
-        incrementOrder();
-        System.out.println(inv.toString() + db.toString());
+    public void processOrder(Inventory inv, Database db, OrderCheckout oc){
+        oc = new OrderCheckout();
+        oc.createOrder(this);
+        
+        try{
+            db.addOrder(new Order(oc.getOrderID(), oc.getFinalOrderCost(), this, oc.getOrderItems()));
+            incrementOrder();
+            System.out.println(inv.toString() + db.toString());
+        }
+        catch(IllegalAccessException e) {
+            System.out.println("Order placement failed. Please start a new order.");
+            cancelOrder(inv, db, oc);
+        }
     } 
+
+    public void cancelOrder(Inventory inv, Database db, OrderCheckout oc){
+        System.out.println("Order #" + oc.getOrderID() + " cancelled.");
+    }
     
     @Override
     public String welcomeMessage() 

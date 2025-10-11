@@ -13,7 +13,6 @@ public class Database implements Storage {
     private static Map<String, Customer> customers = new HashMap<>();
     private static Map<Integer, Order> orders = new HashMap<>();
     private static TreeSet<FoodItem> catalog = new TreeSet<FoodItem>();
-    private static Map<String, Order> completedOrders = new HashMap<>();
     private double totalRevenue = 0.0;
 
     public Database()
@@ -109,12 +108,13 @@ public class Database implements Storage {
         {
             return null;
         }
+        Order recent = null;
         for(Order oVal: orders.values())
         {
-            return oVal;
+            recent = oVal;
 
         }
-        return null;
+        return recent;
     }
 
     public void removeOrder(int orderID)
@@ -178,14 +178,11 @@ public class Database implements Storage {
         }
     }
 
-    public double getTotalRevenue()
+     public double getTotalRevenue()
     {
         return totalRevenue;
     }
 
-    public void recordOrderHistory(String userName, Order order){
-        completedOrders.put(userName, order);
-    }
     
     // Stock
     public void increaseStock(String itemName, int amount)

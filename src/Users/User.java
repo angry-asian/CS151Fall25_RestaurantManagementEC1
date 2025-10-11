@@ -1,5 +1,6 @@
 package Users;
 
+import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
 
@@ -24,7 +25,7 @@ public abstract class User {
     }
 
     abstract public boolean deleteUser(Database db);
-    abstract public void processOrder(Inventory inv, Database db);
+    abstract public void processOrder(Inventory inv, Database db, OrderCheckout oc);
 
     public String welcomeMessage(){
         return "Welcome, " + this.userName + "!";

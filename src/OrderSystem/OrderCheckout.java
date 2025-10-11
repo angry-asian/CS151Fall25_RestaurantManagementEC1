@@ -34,7 +34,7 @@ public final class OrderCheckout {
         while(!toPayment){
             if(orderItems.isEmpty()){
                 FoodItem item = promptValidFoodItem("Provide the name of the item you would like to add to order:", sc);
-                int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc); // RESOLVE DEPENDENCY
+                int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc);
                 addToOrder(item, quantity);
             }
             else{
@@ -61,12 +61,12 @@ public final class OrderCheckout {
                         break;
                     case "2":
                         FoodItem item = promptValidFoodItem("Provide the name of the item you would like to add to order:", sc);
-                        int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc); // RESOLVE DEPENDENCY
+                        int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc);
                         addToOrder(item, quantity);
                         break;
                     case "3":
                         item = promptValidFoodItem("Provide the name of the item you would like to change quantity of:", sc);
-                        quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc); // RESOLVE DEPENDENCY
+                        quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc);
                         setQuantity(item, quantity);
                         break;
                     case "4":
@@ -137,6 +137,7 @@ public final class OrderCheckout {
 
     public void clearOrder(){
         orderItems = new HashMap<>();
+        finalOrderCost = 0;
         System.out.println("Cart successfully cleared");
     }
 
@@ -181,6 +182,8 @@ public final class OrderCheckout {
             System.out.println(itemAndCost);
             System.out.println("\tQuantity: " + quantity);
         }
+
+        System.out.println("\nSubtotal: " + calculateSubtotal());
     }
 
     @Override
@@ -240,6 +243,10 @@ public final class OrderCheckout {
             return finalOrderCost;
         }
         throw new IllegalAccessException("Order has not been finalized yet, only call after order has been placed");
+    }
+
+    public HashMap<FoodItem, Integer> getOrderItems() {
+        return orderItems;
     }
 
 }
