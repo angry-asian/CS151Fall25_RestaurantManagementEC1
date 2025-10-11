@@ -14,9 +14,8 @@ import Exceptions.ExceededCapacityException;
 
 public class Main{
     public static void main(String[] args){
-
-        Inventory inv = new Inventory();
         Database db = new Database();
+        Inventory inv = new Inventory(db.getCatalog());
         OrderCheckout oc = new OrderCheckout();
 
         Scanner sc = new Scanner(System.in);

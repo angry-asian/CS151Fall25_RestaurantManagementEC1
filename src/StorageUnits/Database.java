@@ -6,12 +6,13 @@ import Users.Customer;
 import Users.Manager;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeSet;
 
 public class Database implements Storage {
     private static Map<String, Manager> managers = new HashMap<>();
     private static Map<String, Customer> customers = new HashMap<>();
-    private static Map<String, Order> orders = new HashMap<>();
-    private static Map<String, Double> catalog = new HashMap<>();
+    private static Map<Integer, Order> orders = new HashMap<>();
+    private static TreeSet<FoodItem> catalog = new TreeSet<FoodItem>();
     private double totalRevenue = 0.0;
 
     public Database()
@@ -26,10 +27,11 @@ public class Database implements Storage {
         customers.put("999-999-9999", new Customer("Example User", "999-999-9999", 3 ));
     }
     private void initializeCatalog(){
-        catalog.put("Pizza", 12.99);
-        catalog.put("PBJ", 5.99);
-        catalog.put("Steak", 18.50);
-        catalog.put("Salad", 7.25);
+        catalog.add(new FoodItem("Pepperoni Pizza", "Hand-tossed crust, mozzarella, pepperoni", 11.49));
+        catalog.add(new FoodItem("House Salad with Mandarins", "Mixed greens, mandarin oranges, cucumbers, red onion, candied pecans, citrus vinaigrette", 8.49));
+        catalog.add(new FoodItem("Cacio e Pepe", "Spaghetti tossed with pecorino romano and cracked black pepper", 13.49));
+        catalog.add(new FoodItem("Chocolate Lava Cake", "Warm molten-center cake, cocoa dust, vanilla drizzle", 6.25));
+        catalog.add(new FoodItem("Chicken Parmesan", "Crispy breaded chicken, marinara, melted mozzarella, served with spaghetti", 15.49));
     }
 
     // Manager & Customer
@@ -42,7 +44,7 @@ public class Database implements Storage {
 
     public boolean removeCustomerByPhone(String phone) 
     {
-    return customers.remove(phone) != null;
+        return customers.remove(phone) != null;
     }
 
 
@@ -60,6 +62,10 @@ public class Database implements Storage {
     public Customer getCustByPhone(String phone)
     {
         return customers.get(phone);
+    }
+
+    public static int findCustPrevOrdersByPhone(String phone){
+        return customers.get(phone).getOrderCount();
     }
 
     public Manager getManagerByUsername(String username) 
@@ -86,12 +92,12 @@ public class Database implements Storage {
 
     // Order
 
-    public void addOrder(String orderID, Order order)
+    public void addOrder(Order order)
     {
-        orders.put(orderID,order);
+        orders.put(order.getOrderID(),order);
     }
     
-    public Map<String, Order> getAllOrders()
+    public Map<Integer, Order> getAllOrders()
     {
         return orders;
     }
@@ -118,19 +124,33 @@ public class Database implements Storage {
 
     // Catalog
 
-    public Map<String, Double> getCatalog()
+    public TreeSet<FoodItem> getCatalog()
     {
         return catalog;
     }
 
+    public static FoodItem itemInCatalog(String itemName){
+        FoodItem inCatalog = null;
+        for(FoodItem currItem: catalog){
+            if(currItem.sameName(itemName)){
+                inCatalog = currItem;
+            }
+        }
+        return inCatalog;
+    }
+
     public void updateItemPrice(String itemName, double priceNew) throws Exception
     {
-        if(!catalog.containsKey(itemName))
+        if(Database.itemInCatalog(itemName) != null)
         {
             throw new IllegalArgumentException("Item does not exist in the catalog: " + itemName);
         }
         else{
-            catalog.put(itemName,priceNew);
+            for(FoodItem currItem: catalog){
+                if(currItem.sameName(itemName)){
+                    currItem.updatePrice(priceNew);
+                }
+            }
             System.out.println("Updated the " + itemName + " price to $" + priceNew);
         }
     }

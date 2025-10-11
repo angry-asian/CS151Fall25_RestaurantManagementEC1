@@ -2,33 +2,55 @@ package app;
 
 import Exceptions.ExceededCapacityException;
 import StorageUnits.Database;
+import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
 import Users.Customer;
 import Users.Manager;
-import java.util.Map;
 import java.util.Scanner;
+import java.util.TreeSet;
 
 public abstract class UI {
 
     private static boolean running = true;
 
-        private static void menuDisplay(Inventory inv, Map<String, Double> catalog)
-    {
+    private static void menuDisplay(Inventory inv, TreeSet<FoodItem> catalog){
         System.out.println("\n----- Restaurant menu -----");
         System.out.printf("%-10s | %-6s | %-5s\n","Item", "Price", "Stock");
         System.out.println("----------------------------");
-        for(String itemVal: catalog.keySet())
+        for(FoodItem itemVal: catalog)
         {
-            double price = catalog.get(itemVal);
-            int stock = inv.getStock(itemVal);
-            System.out.printf("%-10s | $%-5.2f | %-5d\n",itemVal,price,stock);
+            double price = itemVal.getPrice();
+            int stock = inv.getStock(itemVal.getName());
+            System.out.printf("%-10s | $%-5.2f | %-5d\n",itemVal.getName(),price,stock);
         }
         System.out.println();
-        
+    }
+
+    public static int promptNumber(String message, Scanner sc){
+        boolean invalidNum = true;
+        int num = -1;
+        while(invalidNum){
+            System.out.println(message);
+            String input = sc.nextLine();
+            try{
+                num = Integer.parseInt(message);
+
+                if(num >= 0){
+                    invalidNum = false;
+                }
+                else{
+                    System.out.println("Negative numbers are not accepted.");
+                }
+            }
+            catch(NumberFormatException e){
+                System.out.println("Input entered is not a number.");
+            }
+        }
+        return num;
     }
 
     public static void runUI(Database db, Inventory inv) throws ExceededCapacityException {
-        Map<String, Double> catalog = db.getCatalog();
+        TreeSet<FoodItem> catalog = db.getCatalog();
         Scanner sc = new Scanner(System.in);
         running = true;
         String msg = " ";
@@ -66,7 +88,7 @@ public abstract class UI {
         sc.close();
     }
 
-    private static void customerUser(Scanner sc, Database db, Inventory inv, Map<String, Double> catalog) throws ExceededCapacityException {
+    private static void customerUser(Scanner sc, Database db, Inventory inv, TreeSet<FoodItem> catalog) throws ExceededCapacityException {
         boolean inCustomerUser = true;
         while (inCustomerUser && running) {
             System.out.println();
@@ -182,7 +204,7 @@ public abstract class UI {
 
 
 
-    private static void employeeUser(Scanner sc, Database db, Inventory inv, Map<String, Double> catalog) throws ExceededCapacityException {
+    private static void employeeUser(Scanner sc, Database db, Inventory inv, TreeSet<FoodItem> catalog) throws ExceededCapacityException {
         boolean inEmployeeUser = true;
         boolean loggedIn = false;
 

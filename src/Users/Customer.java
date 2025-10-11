@@ -37,6 +37,10 @@ public class Customer extends User {
         return orderCount > 0;
     }
 
+    public int getOrderCount(){
+        return orderCount;
+    }
+
     public void incrementOrder()
     {
         orderCount++;

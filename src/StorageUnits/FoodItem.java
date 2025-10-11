@@ -1,6 +1,6 @@
 package StorageUnits;
 
-public class FoodItem {
+public class FoodItem implements Comparable<FoodItem> {
     private String name;
     private String description;
     private double price; 
@@ -41,5 +41,30 @@ public class FoodItem {
 
     public void updatePrice(double price) {
         this.price = price;
+    }
+
+    public boolean sameName(String name) {
+        if(name.trim().equalsIgnoreCase(this.name)){
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int compareTo(FoodItem f) {
+        int compPrice = (int)(price - f.getPrice());
+        if(compPrice == 0) {
+            int compName = name.toLowerCase().compareTo(f.getName().toLowerCase());
+            return compName;
+        }
+        return compPrice;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if(o instanceof FoodItem){
+            return compareTo((FoodItem)o) == 0;
+        }
+        return false;
     }
 }

@@ -2,19 +2,19 @@ package StorageUnits;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeSet;
 
 public class Inventory implements Storage {
     private static Map<String, Integer> stock = new HashMap<>();
 
-    public Inventory() {
-        initializeStock();
+    public Inventory(TreeSet<FoodItem> catalog) {
+        initializeStock(catalog);
         restock();
     }
-    private void initializeStock(){
-        stock.put("PBJ", 0);
-        stock.put("Pizza", 0);
-        stock.put("Steak", 0);
-        stock.put("Salad", 0);
+    private void initializeStock(TreeSet<FoodItem> catalog){
+        for(FoodItem item: catalog){
+            stock.put(item.getName(), 0);
+        }
     }
     @Override
     public void displayStorageInfo(){

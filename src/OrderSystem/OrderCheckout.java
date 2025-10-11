@@ -5,12 +5,13 @@ import java.util.Scanner;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 import Users.Customer;
+import app.UI;
 
-public final class OrderCheckout implements Comparable<OrderCheckout> {
-    public Customer orderingCust;
-    public HashMap<FoodItem, Integer> orderItems;
-    public int orderID;
-    public double finalOrderCost;
+public final class OrderCheckout {
+    private Customer orderingCust;
+    private HashMap<FoodItem, Integer> orderItems;
+    private int orderID;
+    private double finalOrderCost;
     private static int totalOrderCount = 0;
 
     private final double SALES_TAX = 0.0925;
@@ -88,17 +89,19 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
 
     private FoodItem promptValidFoodItem(String message, Scanner sc) {
         boolean invalidItem = true;
+        FoodItem item = null;
         while(invalidItem){
             System.out.println(message);
             String input = sc.nextLine();
-            FoodItem item = Database.checkValidFood(input); // NEED TO RESOLVE DEPENDENCY
+            item = Database.itemInCatalog(input);
             if(item != null){
-                return item;
+                invalidItem = false;
             }
             else{
                 System.out.println("Food Item entered is not on the menu. Please input again.");
             }
         }
+        return item;
     }
 
     private boolean itemInOrder(FoodItem item){
@@ -199,7 +202,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
     }
 
     public double calculateDiscountAmount(double subtotal){
-        int numPastOrders = Database.getPastUserOrders(orderingCust.getUserName()); // need to resolve dependency
+        int numPastOrders = Database.findCustPrevOrdersByPhone(orderingCust.getPhoneNumber()); // need to resolve dependency
         if(numPastOrders >= MIN_LOYAL_CUST_ORDERS){
             return subtotal*LOYAL_CUST_DISCOUNT;
         }
@@ -216,11 +219,6 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
         double orderSubtotal = calculateSubtotal();
         double orderAfterDisc = orderSubtotal - calculateDiscountAmount(orderSubtotal);
         return orderAfterDisc + calculateTax(orderAfterDisc);
-    }
-
-    @Override
-    public int compareTo(OrderCheckout otherOrder){
-        return orderID - otherOrder.getOrderID();
     }
 
 // Getters

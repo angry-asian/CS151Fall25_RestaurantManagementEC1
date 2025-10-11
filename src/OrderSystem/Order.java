@@ -5,7 +5,7 @@ import StorageUnits.FoodItem;
 import Users.Customer;
 
 
-public class Order 
+public class Order implements Comparable<Order> 
 {
     private double finalPrice;
     private Customer customer;
@@ -41,5 +41,10 @@ public class Order
     public String toString()
     {
         return "Order #" + orderID + " by " + customer.getUserName() + "\nOrder contents: " + finalOrder.toString() + "\nCost: $" + finalPrice;
+    }
+
+    @Override
+    public int compareTo(Order otherOrder){
+        return orderID - otherOrder.getOrderID();
     }
 }
