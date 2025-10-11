@@ -28,7 +28,7 @@ public class Main{
             if(choice.equals("1")) {
                 System.out.println("\nStarting application UI\n");
                 try {
-                    UI.runUI(db, inv);
+                    UI.runUI(db, inv, oc);
                 } 
                 catch (ExceededCapacityException e) {
                     System.out.println("Exception: " + e.getMessage());

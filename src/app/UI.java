@@ -1,6 +1,7 @@
 package app;
 
 import Exceptions.ExceededCapacityException;
+import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
@@ -49,7 +50,7 @@ public abstract class UI {
         return num;
     }
 
-    public static void runUI(Database db, Inventory inv) throws ExceededCapacityException {
+    public static void runUI(Database db, Inventory inv, OrderCheckout oc) throws ExceededCapacityException {
         TreeSet<FoodItem> catalog = db.getCatalog();
         Scanner sc = new Scanner(System.in);
         running = true;
