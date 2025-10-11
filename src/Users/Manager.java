@@ -2,10 +2,11 @@ package Users;
 
 import OrderSystem.Order;
 import StorageUnits.Database;
+import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
 
 import java.util.Map;
-import java.util.Scanner;
+
 
 public class Manager extends User 
 {
@@ -39,74 +40,30 @@ public class Manager extends User
         }
         return removed;
     }
+    
     @Override
     public void processOrder(Inventory inv, Database db) {
-        Scanner scnr = new Scanner(System.in);
-        boolean exit = false;
-
-        while (!exit) {
-            System.out.println("\n--- Manager Menu ---");
-            System.out.println("1. View all orders");
-            System.out.println("2. Update item price");
-            System.out.println("3. View revenue");
-            System.out.println("4. Exit");
-            System.out.print("Enter your choice: ");
-
-            int choice = scnr.nextInt();
-            scnr.nextLine();
-
-            switch (choice) {
-                case 1:
-                    System.out.println("\n--- Orders ---");
-                    if (db.getAllOrders().isEmpty()) {
-                        System.out.println("No orders available.");
-                    } else {
-                        for (Map.Entry<String, Order> entry : db.getAllOrders().entrySet()) {
-                            System.out.println(entry.getKey() + ": " + entry.getValue());
-                        }
-                    }
-                    break;
-
-                case 2:
-                    System.out.print("Enter item name: ");
-                    String item = scnr.nextLine();
-                    System.out.print("Enter new price: ");
-                    double price = scnr.nextDouble();
-                    scnr.nextLine();
-
-                    try {
-                        db.updateItemPrice(item, price);
-                        System.out.println("Price updated for " + item + " to $" + price);
-                    } catch (Exception e) {
-                        System.out.println("Error: " + e.getMessage());
-                    }
-                    break;
-
-                case 3:
-                    System.out.println("Total revenue: $" + db.getTotalRevenue());
-                    break;
-
-                case 4:
-                    exit = true;
-                    System.out.println("Exiting Manager Menu...");
-                    break;
-
-                default:
-                    System.out.println("Invalid choice, try again.");
-            }
+        Order currentOrder = db.getMostRecentOrder();
+        if (currentOrder == null) {
+            System.out.println("No orders to process.");
+            return;    
         }
+        
+        for (Map.Entry<FoodItem, Integer> stockInOrder : currentOrder.getFinalOrder().entrySet()){
+            FoodItem item = stockInOrder.getKey();
+            int quantity = stockInOrder.getValue();
+            inv.decreaseStock(item.getName(), quantity);
+        }
+        
+        db.updateRevenue(currentOrder.getFinalPrice());
+        db.removeOrder(currentOrder.getOrderID());
+        db.recordOrderHistory(getUserName(), currentOrder);
+        System.out.println("Processed order #" + currentOrder.getOrderID() + " by manager " + getUserName());
     }
 
 
-    public void changePrice(Database db)
+    public void changePrice(String itemName, double newPrice, Database db)
     {
-        Scanner scnr = new Scanner(System.in);
-        System.out.println("Enter the food item name in order to change the price: ");
-        String itemName = scnr.nextLine();
-
-        System.out.println("Enter the new price: ");
-        double newPrice = Double.parseDouble(scnr.nextLine());
-
         if(newPrice < 1.00 || newPrice>100.00)
         {
             System.out.println("Incorrect price allocation. Please ensure the price is between $1.00 and $100.00");
@@ -122,15 +79,8 @@ public class Manager extends User
         }
     }
 
-    public void increaseStock(Inventory inv)
+    public void increaseStock(String foodItem, int addAmt, Inventory inv)
     {
-        Scanner scnr = new Scanner(System.in);
-        System.out.println("Enter the name of food item you want to restock: ");
-        String foodItem = scnr.nextLine();
-
-        System.out.println("Enter the quantity to add: ");
-        int addAmt = Integer.parseInt(scnr.nextLine());
-
         if(addAmt <=0 || addAmt>100)
         {
             System.out.println("Invalid value. Please ensure value is between 1 and 100");
