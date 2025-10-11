@@ -4,7 +4,6 @@ import java.util.HashMap;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 import Users.Customer;
-import app.UI;
 
 public final class OrderCheckout {
     private Customer orderingCust;
@@ -25,8 +24,9 @@ public final class OrderCheckout {
     }
 
     public Order createOrder(Customer orderingCust) throws IllegalAccessException {
-        Order order = new Order(getFinalOrderCost(), orderingCust, new HashMap<>(getOrderItems()));
+        Order order = new Order(calculateTotal(), orderingCust, new HashMap<>(getOrderItems()));
         getOrderItems().clear();
+        this.finalOrderCost = 0;
         return order;
     }
 

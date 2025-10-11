@@ -32,7 +32,7 @@ public class Manager extends User
 
     @Override
     public void deleteUser(Database db) {
-        System.out.println("Customer: " + userName + " has been deleted");
+        System.out.println("Manager: " + userName + " has been deleted");
         db.removeManagerByUsername(userName);
     }
     

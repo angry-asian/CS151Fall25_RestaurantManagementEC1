@@ -2,10 +2,6 @@ package app;
 
 import StorageUnits.Database;
 import StorageUnits.Inventory;
-import Users.Customer;
-import Users.Manager;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 import OrderSystem.OrderCheckout;
 

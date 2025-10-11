@@ -14,42 +14,6 @@ public abstract class UI {
 
     private static boolean running = true;
 
-    private static void menuDisplay(Inventory inv, TreeSet<FoodItem> catalog){
-        System.out.println("\n----- Restaurant menu -----");
-        System.out.printf("%-10s | %-6s | %-5s\n","Item", "Price", "Stock");
-        System.out.println("----------------------------");
-        for(FoodItem itemVal: catalog)
-        {
-            double price = itemVal.getPrice();
-            int stock = inv.getStock(itemVal.getName());
-            System.out.printf("%-10s | $%-5.2f | %-5d\n",itemVal.getName(),price,stock);
-        }
-        System.out.println();
-    }
-
-    public static int promptNumber(String message, Scanner sc){
-        boolean invalidNum = true;
-        int num = -1;
-        while(invalidNum){
-            System.out.println(message);
-            String input = sc.nextLine();
-            try{
-                num = Integer.parseInt(message);
-
-                if(num >= 0){
-                    invalidNum = false;
-                }
-                else{
-                    System.out.println("Negative numbers are not accepted.");
-                }
-            }
-            catch(NumberFormatException e){
-                System.out.println("Input entered is not a number.");
-            }
-        }
-        return num;
-    }
-
     public static void runUI(Database db, Inventory inv, OrderCheckout oc) throws ExceededCapacityException {
         TreeSet<FoodItem> catalog = db.getCatalog();
         Scanner sc = new Scanner(System.in);
@@ -162,7 +126,7 @@ public abstract class UI {
             input = sc.nextLine();
             switch (input) {
                 case "1":
-                    menuDisplay(inv, catalog);
+                    db.menuDisplay(inv);
                     System.out.println("Enter the name of the item you want to order: " );
                     String item = sc.nextLine();
 
@@ -276,7 +240,7 @@ public abstract class UI {
             String input = sc.nextLine().trim();
             switch (input) {
                 case "1":
-                    menuDisplay(inv, catalog);
+                    db.menuDisplay(inv);
                     break;
                 case "2":
                     System.out.println("Changing restaurant menu...");

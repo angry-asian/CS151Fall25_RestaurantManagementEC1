@@ -64,7 +64,8 @@ public class Database implements Storage {
     {
         return customers.remove(phone) != null;
     }
-    public boolean removeManagerByUsername(String username) {
+    public boolean removeManagerByUsername(String username) 
+    {
         return managers.remove(username) != null;
     }
     
@@ -214,5 +215,16 @@ public class Database implements Storage {
         System.out.println("Orders: " + orders.size());
         System.out.println("Total Revenue: " + totalRevenue);
     }
-
+    public void menuDisplay(Inventory inv){
+        System.out.println("\n----- Restaurant menu -----");
+        System.out.printf("%-10s | %-6s | %-5s\n","Item", "Price", "Stock");
+        System.out.println("----------------------------");
+        for(FoodItem itemVal: catalog)
+        {
+            double price = itemVal.getPrice();
+            int stock = inv.getStock(itemVal.getName());
+            System.out.printf("%-10s | $%-5.2f | %-5d\n",itemVal.getName(),price,stock);
+        }
+        System.out.println();
+    }
 }
