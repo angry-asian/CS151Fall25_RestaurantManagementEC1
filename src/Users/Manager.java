@@ -3,6 +3,8 @@ package Users;
 import OrderSystem.Order;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
+
+import java.util.Map;
 import java.util.Scanner;
 
 public class Manager extends User 
@@ -42,39 +44,62 @@ public class Manager extends User
     }
     
     public void processOrder(Order order, Inventory inv, Database db) {
-        if(order==null)
-        {
-            System.out.println("No order is currently available to be processed");
-            return;
-        }
-
         Scanner scnr = new Scanner(System.in);
-        System.out.println("Processing the order " + order);
-        System.out.println("Do you want to confirm this order ? (yes/no)");
-        String managerDecision = scnr.nextLine().trim().toLowerCase();
+        boolean exit = false;
 
-        if(managerDecision.equalsIgnoreCase("yes"))
-        {
-            System.out.println("Enter the total amount for the order: ");
-            double total = Double.parseDouble(scnr.nextLine());
-            if(total>0)
-            {
-                db.updateRevenue(total);
-                System.out.println("Yayy! Order has been confirmed and revenue has been updated.");
+        while (!exit) {
+            System.out.println("\n--- Manager Menu ---");
+            System.out.println("1. View all orders");
+            System.out.println("2. Update item price");
+            System.out.println("3. View revenue");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = scnr.nextInt();
+            scnr.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.println("\n--- Orders ---");
+                    if (db.getAllOrders().isEmpty()) {
+                        System.out.println("No orders available.");
+                    } else {
+                        for (Map.Entry<String, Order> entry : db.getAllOrders().entrySet()) {
+                            System.out.println(entry.getKey() + ": " + entry.getValue());
+                        }
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("Enter item name: ");
+                    String item = scnr.nextLine();
+                    System.out.print("Enter new price: ");
+                    double price = scnr.nextDouble();
+                    scnr.nextLine();
+
+                    try {
+                        db.updateItemPrice(item, price);
+                        System.out.println("Price updated for " + item + " to $" + price);
+                    } catch (Exception e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Total revenue: $" + db.getTotalRevenue());
+                    break;
+
+                case 4:
+                    exit = true;
+                    System.out.println("Exiting Manager Menu...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice, try again.");
             }
-            else{
-                System.out.println("Error! Invalid order amount.");
-            }
-        }
-        else if(managerDecision.equals("no"))
-        {
-            System.out.println("OK! Order canceled and removed from the system ");
-        }
-        else
-        {
-            System.out.println("Oops! Invalid input. Please ensure to type 'yes' or 'no' ");
         }
     }
+
 
     public void changePrice(Database db)
     {
