@@ -1,7 +1,7 @@
 package Exceptions;
 
-public class MissingManagerException extends Exception {
-    public MissingManagerException(String message)
+public class MissingUserException extends Exception {
+    public MissingUserException(String message)
     {
         super(message);
     }
