@@ -20,10 +20,6 @@ public class Database implements Storage {
         initializeUsers();
     }
 
-    public Map<String, Double> getCatalog() {
-    return catalog;
-    }
-
     private void initializeUsers()
     {
         managers.put("johnd", new Manager("johnd",12345));
@@ -35,6 +31,8 @@ public class Database implements Storage {
         catalog.put("Steak", 18.50);
         catalog.put("Salad", 7.25);
     }
+
+    // Manager & Customer
 
     public void addManager(String idVal, Manager manager)
     {
@@ -68,18 +66,57 @@ public class Database implements Storage {
         return m != null && m.verifyPIN(pin);
     }
 
-    public void clearCustomers()
+    public void clearManager()
     {
-        customers.clear();
+        managers.clear();
         System.out.println("All the customers are cleared from the database.");
     }
 
-    public void clearAdmins(){
-        managers.clear();
+    public void clearCustomer(){
+        customers.clear();
         System.out.println("All the admins are cleared from the database.");
     }
 
-    public void updateItemPrice(String itemName, double priceNew)
+    // Order
+
+    public void addOrder(String orderID, Order order)
+    {
+        orders.put(orderID,order);
+    }
+    
+    public Map<String, Order> getAllOrders()
+    {
+        return orders;
+    }
+
+    public Order getMostRecentOrder()
+    {
+        if(orders.isEmpty())
+        {
+            return null;
+        }
+        Order recent = null;
+        for(Order oVal: orders.values())
+        {
+            recent = oVal;
+
+        }
+        return recent;
+    }
+
+    public void removeOrder(int orderID)
+    {
+        orders.remove(orderID);
+    }
+
+    // Catalog
+
+    public Map<String, Double> getCatalog()
+    {
+        return catalog;
+    }
+
+    public void updateItemPrice(String itemName, double priceNew) throws Exception
     {
         if(!catalog.containsKey(itemName))
         {
@@ -87,8 +124,11 @@ public class Database implements Storage {
         }
         else{
             catalog.put(itemName,priceNew);
+            System.out.println("Updated the " + itemName + " price to $" + priceNew);
         }
     }
+
+    //Revenue
 
     public void updateRevenue(double amtVal){
         try{
@@ -111,17 +151,24 @@ public class Database implements Storage {
         }
     }
 
+     public double getTotalRevenue()
+    {
+        return totalRevenue;
+    }
+
+    
+    // Stock
+    public void increaseStock(String itemName, int amount)
+    {
+        System.out.println("Increased stock of " + itemName + " by " + amount + "units.");
+    }
+
     @Override
     public void displayStorageInfo() {
         System.out.println("Managers: " + managers.size());
         System.out.println("Customers: " + customers.size());
         System.out.println("Orders: " + orders.size());
         System.out.println("Total Revenue: " + totalRevenue);
-    }
-
-    public double getTotalRev()
-    {
-        return totalRevenue;
     }
 
 }
