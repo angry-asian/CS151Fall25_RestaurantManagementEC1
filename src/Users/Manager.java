@@ -1,6 +1,7 @@
 package Users;
 
 import OrderSystem.Order;
+import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
@@ -30,19 +31,13 @@ public class Manager extends User
     }
 
     @Override
-    public boolean deleteUser(Database db) {
-        boolean removed = db.removeCustomerByPhone(userName);
-        if (removed) {
-            System.out.println("Succesfully Delete");
-           
-        } else {
-            System.out.println("Having Trouble Delete.");
-        }
-        return removed;
+    public void deleteUser(Database db) {
+        System.out.println("Customer: " + userName + " has been deleted");
+        db.removeManagerByUsername(userName);
     }
     
     @Override
-    public void processOrder(Inventory inv, Database db) {
+    public void processOrder(Inventory inv, Database db, OrderCheckout oc) {
         Order currentOrder = db.getMostRecentOrder();
         if (currentOrder == null) {
             System.out.println("No orders to process.");
@@ -54,7 +49,7 @@ public class Manager extends User
             int quantity = stockInOrder.getValue();
             inv.decreaseStock(item.getName(), quantity);
         }
-        
+
         db.updateRevenue(currentOrder.getFinalPrice());
         db.removeOrder(currentOrder.getOrderID());
         db.recordOrderHistory(getUserName(), currentOrder);

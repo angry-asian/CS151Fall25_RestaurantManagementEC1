@@ -37,19 +37,19 @@ public class Database implements Storage {
 
     // Manager & Customer
 
-    public void addManager(String idVal, Manager manager)
+    public void addManager(String idVal, Manager manag) throws ExceededCapacityException
     {
-        managers.put(idVal, manager);
+        if(managers.size() > Storage.MAXIMUM_CAPACITY)
+        {
+            throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
+        }
+        else{
+            managers.put(idVal, manag);
+            System.out.println("Added customer: " + manag.getUserName());
+        }
     }
-
-
-    public boolean removeCustomerByPhone(String phone) 
+    public void addCustomer(Customer cust) throws ExceededCapacityException
     {
-        return customers.remove(phone) != null;
-    }
-
-
-    public void addCustomer(Customer cust) throws ExceededCapacityException{
         if(customers.size() > Storage.MAXIMUM_CAPACITY)
         {
             throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
@@ -59,6 +59,15 @@ public class Database implements Storage {
             System.out.println("Added customer: " + cust.getUserName());
         }
     }
+
+    public boolean removeCustomerByPhone(String phone) 
+    {
+        return customers.remove(phone) != null;
+    }
+    public boolean removeManagerByUsername(String username) {
+        return managers.remove(username) != null;
+    }
+    
 
     public Customer getCustByPhone(String phone)
     {
@@ -93,9 +102,16 @@ public class Database implements Storage {
 
     // Order
 
-    public void addOrder(Order order)
+    public void addOrder(Order order) throws ExceededCapacityException
     {
-        orders.put(order.getOrderID(),order);
+        if(orders.size() > Storage.MAXIMUM_CAPACITY)
+        {
+            throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
+        }
+        else{
+            orders.put(order.getOrderID(), order);
+        }
+        
     }
     
     public Map<Integer, Order> getAllOrders()

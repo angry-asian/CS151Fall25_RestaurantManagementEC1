@@ -11,13 +11,15 @@ public class Order implements Comparable<Order>
     private Customer customer;
     private HashMap<FoodItem, Integer> finalOrder = new HashMap<>();
     private int orderID;
+    private static int nextOrderID = 0;
 
 
-    public Order(int orderID, double finalPrice, Customer customer, HashMap<FoodItem, Integer> finalOrder){
-        this.orderID = orderID;
+    public Order(double finalPrice, Customer customer, HashMap<FoodItem, Integer> finalOrder){
+        this.orderID = nextOrderID;
         this.finalPrice = finalPrice;
         this.customer = customer;
         this.finalOrder = finalOrder;
+        nextOrderID++;
     }
 
     public int getOrderID()

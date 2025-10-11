@@ -1,7 +1,6 @@
 package OrderSystem;
 
 import java.util.HashMap;
-import java.util.Scanner;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 import Users.Customer;
@@ -25,84 +24,12 @@ public final class OrderCheckout {
         finalOrderCost = 0;
     }
 
-    public void createOrder(Customer orderingCust) {
-        Scanner sc = new Scanner(System.in);
-        boolean toPayment = false;
-        this.orderingCust = orderingCust;
-
-        // prompt user choose item from menu, then assign how many they would like, before looping again
-        while(!toPayment){
-            if(orderItems.isEmpty()){
-                FoodItem item = promptValidFoodItem("Provide the name of the item you would like to add to order:", sc);
-                int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc);
-                addToOrder(item, quantity);
-            }
-            else{
-                System.out.println("How would you like to proceed? (Enter an option number)");
-                System.out.println("1) Place order"); 
-                System.out.println("2) Add item to order");
-                System.out.println("3) Change item quantity");
-                System.out.println("4) Remove item");
-                System.out.println("5) Cancel order");
-                System.out.println("EXIT");
-
-                String input = sc.nextLine();
-                input = input.toLowerCase();
-                switch (input) {
-                    case "1": // TEMPORARY
-                        if(orderItems.isEmpty()){
-                            System.out.println("Order cannot be empty. Please add an item before placing an order.");
-                        }
-                        else{
-                            System.out.println("Order placed successfully! Thank you for your purchase. Here is your receipt"); 
-                            System.out.println(buildReceipt());
-                            toPayment = true;
-                        }
-                        break;
-                    case "2":
-                        FoodItem item = promptValidFoodItem("Provide the name of the item you would like to add to order:", sc);
-                        int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc);
-                        addToOrder(item, quantity);
-                        break;
-                    case "3":
-                        item = promptValidFoodItem("Provide the name of the item you would like to change quantity of:", sc);
-                        quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc);
-                        setQuantity(item, quantity);
-                        break;
-                    case "4":
-                        item = promptValidFoodItem("Provide the name of the item you would like to remove from the order:", sc);
-                        removeFromOrder(item);
-                        break;
-                    case "5":
-                        clearOrder();
-                        toPayment = true;
-                        break;
-                    case "exit": 
-                        //throw new UserExitException(); //TO IMPLEMENT
-                        break;
-                    default: 
-                        System.out.println("Unknown option: '" + input + "'. Please enter a valid option");
-                }
-            }
-        }
+    public Order createOrder(Customer orderingCust) throws IllegalAccessException {
+        Order order = new Order(getFinalOrderCost(), orderingCust, new HashMap<>(getOrderItems()));
+        getOrderItems().clear();
+        return order;
     }
 
-    private FoodItem promptValidFoodItem(String message, Scanner sc) {
-        boolean invalidItem = true;
-        FoodItem item = null;
-        while(invalidItem){
-            System.out.println(message);
-            String input = sc.nextLine();
-            item = Database.itemInCatalog(input);
-            if(item != null){
-                invalidItem = false;
-            }
-            else{
-                System.out.println("Food Item entered is not on the menu. Please input again.");
-            }
-        }
-        return item;
-    }
 
     private boolean itemInOrder(FoodItem item){
         return orderItems.containsKey(item);

@@ -1,5 +1,6 @@
 package Users;
 
+import Exceptions.ExceededCapacityException;
 import OrderSystem.Order;
 import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
@@ -50,14 +51,9 @@ public class Customer extends User {
 
 
     @Override
-    public boolean deleteUser(Database db) {
-        boolean removed = db.removeCustomerByPhone(getPhoneNumber());
-        if (removed) {
-            System.out.println("Succesfully Delete");
-        } else {
-            System.out.println("Unsuccessful Delete");
-        }
-        return removed;
+    public void deleteUser(Database db) {
+        System.out.println("Customer: " + userName + " has been deleted");
+        db.removeCustomerByPhone(phone);
     }
 
     public void updatePhoneNumber(String newPhone) {
@@ -68,16 +64,18 @@ public class Customer extends User {
     }
     @Override
     public void processOrder(Inventory inv, Database db, OrderCheckout oc){
-        oc = new OrderCheckout();
-        oc.createOrder(this);
-        
         try{
-            db.addOrder(new Order(oc.getOrderID(), oc.getFinalOrderCost(), this, oc.getOrderItems()));
+            Order order = oc.createOrder(this);
+            db.addOrder(order);
             incrementOrder();
             System.out.println(inv.toString() + db.toString());
         }
         catch(IllegalAccessException e) {
             System.out.println("Order placement failed. Please start a new order.");
+            cancelOrder(inv, db, oc);
+        }
+        catch(ExceededCapacityException e) {
+            System.out.println("Order placement failed: system at capacity.");
             cancelOrder(inv, db, oc);
         }
     } 

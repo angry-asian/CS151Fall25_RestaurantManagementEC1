@@ -24,7 +24,7 @@ public abstract class User {
         return userName;
     }
 
-    abstract public boolean deleteUser(Database db);
+    abstract public void deleteUser(Database db);
     abstract public void processOrder(Inventory inv, Database db, OrderCheckout oc);
 
     public String welcomeMessage(){
