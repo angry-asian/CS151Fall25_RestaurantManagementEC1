@@ -1,24 +1,22 @@
 package OrderSystem;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import StorageUnits.FoodItem;
+import Users.Customer;
 
 
 public class Order 
 {
-    private static int nextIdVal = 1;
-    private float finalPrice;
-    private String customerName;
-    private Map<String, Integer> finalOrder = new HashMap<>();
+    private double finalPrice;
+    private Customer customer;
+    private HashMap<FoodItem, Integer> finalOrder = new HashMap<>();
     private int orderID;
 
 
-    public Order(float finalPrice, String customerName, Map<String, Integer> finalOrder){
-        this.orderID = nextIdVal++;
+    public Order(int orderID, double finalPrice, Customer customer, HashMap<FoodItem, Integer> finalOrder){
+        this.orderID = orderID;
         this.finalPrice = finalPrice;
-        this.customerName = customerName;
+        this.customer = customer;
         this.finalOrder = finalOrder;
     }
 
@@ -27,9 +25,21 @@ public class Order
         return orderID;
     }
 
+    public double getFinalPrice() {
+        return finalPrice;
+    }
+
+    public HashMap<FoodItem, Integer> getFinalOrder() {
+        return finalOrder;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
     @Override
     public String toString()
     {
-        return "Order[ID=" + orderID + "]";
+        return "Order #" + orderID + " by " + customer.getUserName() + "\nOrder contents: " + finalOrder.toString() + "\nCost: $" + finalPrice;
     }
 }

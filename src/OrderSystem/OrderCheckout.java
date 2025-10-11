@@ -4,27 +4,31 @@ import java.util.HashMap;
 import java.util.Scanner;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
+import Users.Customer;
 
 public final class OrderCheckout implements Comparable<OrderCheckout> {
-    public String orderingCustName;
+    public Customer orderingCust;
     public HashMap<FoodItem, Integer> orderItems;
     public int orderID;
+    public double finalOrderCost;
     private static int totalOrderCount = 0;
 
     private final double SALES_TAX = 0.0925;
     private final double LOYAL_CUST_DISCOUNT = 0.1;
     private final int MIN_LOYAL_CUST_ORDERS = 10;
 
-    public OrderCheckout(String orderingCustName){
-        this.orderingCustName = orderingCustName;
+    public OrderCheckout(){
         orderItems = new HashMap<>();
         totalOrderCount += 1;
         orderID = totalOrderCount;
+        finalOrderCost = 0;
     }
 
-    public void createOrder() throws UserExitException{
+    public void createOrder(Customer orderingCust) {
         Scanner sc = new Scanner(System.in);
         boolean toPayment = false;
+        this.orderingCust = orderingCust;
+
         // prompt user choose item from menu, then assign how many they would like, before looping again
         while(!toPayment){
             if(orderItems.isEmpty()){
@@ -73,7 +77,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
                         toPayment = true;
                         break;
                     case "exit": 
-                        throw new UserExitException(); //TO IMPLEMENT
+                        //throw new UserExitException(); //TO IMPLEMENT
                         break;
                     default: 
                         System.out.println("Unknown option: '" + input + "'. Please enter a valid option");
@@ -138,11 +142,10 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
     public String buildReceipt(){
         String receipt = null;
 
-        receipt = "===== Order #" + orderID + " for " + orderingCustName + " =====";
+        receipt = "===== Order #" + orderID + " for " + orderingCust.getUserName() + " =====";
     
         for (FoodItem currItem : orderItems.keySet()) {
             int quantity = orderItems.get(currItem);
-    
             String itemAndCost = currItem.nameAndCost();
     
             receipt += "\n" + itemAndCost + "\n";
@@ -165,7 +168,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
             return;
         }
     
-        System.out.println("===== Order #" + orderID + " for " + orderingCustName + " =====");
+        System.out.println("===== Order #" + orderID + " for " + orderingCust.getUserName() + " =====");
     
         for (FoodItem currItem : orderItems.keySet()) {
             int quantity = orderItems.get(currItem);
@@ -177,6 +180,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
         }
     }
 
+    @Override
     public String toString(){
         return buildReceipt();
     }
@@ -184,11 +188,18 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
 // Cost Calculation Methods
 
     public double calculateSubtotal(){
-        // Dependent on Inventory
+        double totalPrice = 0;
+        for (FoodItem currItem : orderItems.keySet()) {
+            int quantity = orderItems.get(currItem);
+            double singlePrice = currItem.getPrice();
+
+            totalPrice += singlePrice*quantity;
+        }
+        return totalPrice;
     }
 
     public double calculateDiscountAmount(double subtotal){
-        int numPastOrders = Database.getPastUserOrders(orderingCustName); // need to resolve dependency
+        int numPastOrders = Database.getPastUserOrders(orderingCust.getUserName()); // need to resolve dependency
         if(numPastOrders >= MIN_LOYAL_CUST_ORDERS){
             return subtotal*LOYAL_CUST_DISCOUNT;
         }
@@ -207,6 +218,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
         return orderAfterDisc + calculateTax(orderAfterDisc);
     }
 
+    @Override
     public int compareTo(OrderCheckout otherOrder){
         return orderID - otherOrder.getOrderID();
     }
@@ -221,16 +233,15 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
         return orderID;
     }
 
-    public String getOrderingCustName() {
-        return orderingCustName;
+    public Customer getOrderingCustomer() {
+        return orderingCust;
     }
-    private void cancelOrder(){
-        
-    }
-    @Override
-    public String toString()
-    {
-        return "IDK, bomboclat"; // temporary
+
+    public double getFinalOrderCost() throws IllegalAccessException {
+        if(finalOrderCost > 0){
+            return finalOrderCost;
+        }
+        throw new IllegalAccessException("Order has not been finalized yet, only call after order has been placed");
     }
 
 }
