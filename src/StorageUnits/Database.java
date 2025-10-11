@@ -13,6 +13,7 @@ public class Database implements Storage {
     private static Map<String, Customer> customers = new HashMap<>();
     private static Map<Integer, Order> orders = new HashMap<>();
     private static TreeSet<FoodItem> catalog = new TreeSet<FoodItem>();
+    private static Map<String, Order> completedOrders = new HashMap<>();
     private double totalRevenue = 0.0;
 
     public Database()
@@ -108,13 +109,12 @@ public class Database implements Storage {
         {
             return null;
         }
-        Order recent = null;
         for(Order oVal: orders.values())
         {
-            recent = oVal;
+            return oVal;
 
         }
-        return recent;
+        return null;
     }
 
     public void removeOrder(int orderID)
@@ -177,13 +177,14 @@ public class Database implements Storage {
             System.out.println("An unepxected error occured during the update of the revenue" + e.getMessage());
         }
     }
-
-     public double getTotalRevenue()
+    public void recordOrderHistory(String userName, Order order){
+        completedOrders.put(userName,order);
+    }
+    
+    public double getTotalRevenue()
     {
         return totalRevenue;
     }
-
-    
     // Stock
     public void increaseStock(String itemName, int amount)
     {
