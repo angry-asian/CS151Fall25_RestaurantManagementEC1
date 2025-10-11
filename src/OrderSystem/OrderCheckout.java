@@ -2,9 +2,6 @@ package OrderSystem;
 
 import java.util.HashMap;
 import java.util.Scanner;
-
-import javax.xml.crypto.Data;
-
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 
@@ -31,7 +28,9 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
         // prompt user choose item from menu, then assign how many they would like, before looping again
         while(!toPayment){
             if(orderItems.isEmpty()){
-
+                FoodItem item = promptValidFoodItem("Provide the name of the item you would like to add to order:", sc);
+                int quantity = UI.promptNumber("How many " + item.getName() + "would you like? (Enter as a number)", sc); // RESOLVE DEPENDENCY
+                addToOrder(item, quantity);
             }
             else{
                 System.out.println("How would you like to proceed? (Enter an option number)");
@@ -39,15 +38,21 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
                 System.out.println("2) Add item to order");
                 System.out.println("3) Change item quantity");
                 System.out.println("4) Remove item");
-                System.out.println("5) Clear cart");
+                System.out.println("5) Cancel order");
                 System.out.println("EXIT");
 
                 String input = sc.nextLine();
                 input = input.toLowerCase();
                 switch (input) {
                     case "1": // TEMPORARY
-                        System.out.println("Order placed successfully! Thank you for your purchase. Here is your receipt"); 
-                        System.out.println(buildReceipt());
+                        if(orderItems.isEmpty()){
+                            System.out.println("Order cannot be empty. Please add an item before placing an order.");
+                        }
+                        else{
+                            System.out.println("Order placed successfully! Thank you for your purchase. Here is your receipt"); 
+                            System.out.println(buildReceipt());
+                            toPayment = true;
+                        }
                         break;
                     case "2":
                         FoodItem item = promptValidFoodItem("Provide the name of the item you would like to add to order:", sc);
@@ -65,6 +70,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
                         break;
                     case "5":
                         clearOrder();
+                        toPayment = true;
                         break;
                     case "exit": 
                         throw new UserExitException(); //TO IMPLEMENT
@@ -130,7 +136,27 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
 // Viewing Order Methods
 
     public String buildReceipt(){
-        // TO IMPLEMENT
+        String receipt = null;
+
+        receipt = "===== Order #" + orderID + " for " + orderingCustName + " =====";
+    
+        for (FoodItem currItem : orderItems.keySet()) {
+            int quantity = orderItems.get(currItem);
+    
+            String itemAndCost = currItem.nameAndCost();
+    
+            receipt += "\n" + itemAndCost + "\n";
+            receipt += "\tQuantity: " + quantity;
+        }
+
+        double subtotal = calculateSubtotal();
+        double afterDiscount = subtotal - calculateDiscountAmount(subtotal);
+        receipt += "\n\nSubtotal:\t$" + subtotal;
+        receipt += "\nDiscount:\t-$" + calculateDiscountAmount(subtotal);
+        receipt += "\nTax:\t+$" + calculateTax(afterDiscount);
+        receipt += "\n\nTotal:\t+$" + calculateTotal() + "\n";
+
+        return receipt;
     }
 
     public void viewOrder(){
@@ -152,7 +178,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
     }
 
     public String toString(){
-        // TO IMPLEMENT
+        return buildReceipt();
     }
 
 // Cost Calculation Methods
@@ -177,7 +203,7 @@ public final class OrderCheckout implements Comparable<OrderCheckout> {
 
     public double calculateTotal(){
         double orderSubtotal = calculateSubtotal();
-        double orderAfterDisc = orderSubtotal - calculateDiscountAmount(orderAfterDisc);
+        double orderAfterDisc = orderSubtotal - calculateDiscountAmount(orderSubtotal);
         return orderAfterDisc + calculateTax(orderAfterDisc);
     }
 
