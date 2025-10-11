@@ -39,6 +39,12 @@ public class Database implements Storage {
         managers.put(idVal, manager);
     }
 
+    public boolean removeCustomerByPhone(String phone) 
+    {
+    return customers.remove(phone) != null;
+    }
+
+
     public void addCustomer(Customer cust) throws ExceededCapacityException{
         if(customers.size() > Storage.MAXIMUM_CAPACITY)
         {

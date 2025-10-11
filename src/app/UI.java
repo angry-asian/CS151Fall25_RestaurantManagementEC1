@@ -111,7 +111,7 @@ public abstract class UI {
                 System.out.println("Enter your phone number:");
 
                 String phone = sc.nextLine();
-                Customer cust = db.getCustByPhone(phone); //here it does a lookup from Database
+                Customer cust = db.getCustByPhone(phone); 
                 if(cust!=null)
                 {
                     System.out.println("\n" + cust.welcomeMessage());
@@ -129,13 +129,7 @@ public abstract class UI {
                 continue;
             }
 
-            System.out.println("1) View menu");
-            System.out.println("2) Place order");
-            System.out.println("3) Place reservation");
-            System.out.println("b) Back");
-            System.out.println("EXIT");
-            System.out.print("Choose an option: ");
-
+            System.out.println("1) View menu     2)Place Order      3) Place Reservation     4) Delete Account         b) Back       e) Exit ");
             input = sc.nextLine();
             switch (input) {
                 case "1":
@@ -163,6 +157,13 @@ public abstract class UI {
                 case "3":
                     System.out.println("Reservation placed successfully");
                     break;
+                case "4":
+                    System.out.println("\nConfirm Account Deletion. Type 'y' to confirm: ");
+                    String confirmation = sc.nextLine();
+                    if(confirmation.equals("y"))
+                    {
+                        System.out.println("Account deleted");
+                    }
                 case "b":
                     inCustomerUser = false;
                     break;

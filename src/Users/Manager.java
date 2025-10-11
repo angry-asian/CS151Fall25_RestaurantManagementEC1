@@ -3,7 +3,6 @@ package Users;
 import OrderSystem.Order;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
-
 import java.util.Map;
 import java.util.Scanner;
 
@@ -29,19 +28,17 @@ public class Manager extends User
     }
 
     @Override
-    public void createUser() {
-        Scanner scnr = new Scanner(System.in);
-        System.out.print("Enter the manager name: ");
-        String managerName = scnr.nextLine();
-        
-        System.out.println("Enter new Manager Unique PIN (should be an integer): ");
-        int managerPIN = Integer.parseInt(scnr.nextLine());
-
-        Database db = new Database();
-        db.addManager(managerName, new Manager(managerName, managerPIN));
-
-        System.out.println("New Manager " + managerName + " added successfully! Welcome ");
+    public boolean deleteUser(Database db) {
+        boolean removed = db.removeCustomerByPhone(userName);
+        if (removed) {
+            System.out.println("Succesfully Delete");
+           
+        } else {
+            System.out.println("Having Trouble Delete.");
+        }
+        return removed;
     }
+
     
     public void processOrder(Order order, Inventory inv, Database db) {
         Scanner scnr = new Scanner(System.in);

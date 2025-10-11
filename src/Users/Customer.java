@@ -1,4 +1,6 @@
 package Users;
+import StorageUnits.Database; 
+
 public class Customer extends User {
 
     private String phone;
@@ -27,7 +29,6 @@ public class Customer extends User {
         return phone;
     }
 
-
     public boolean isReturningCustomer() 
     {
         return orderCount > 0;
@@ -38,10 +39,22 @@ public class Customer extends User {
         orderCount++;
     }
 
-
     @Override
-    public void createUser() {
-        System.out.println("Customer created: " + getUserName());
+    public boolean deleteUser(Database db) {
+        boolean removed = db.removeCustomerByPhone(getPhoneNumber());
+        if (removed) {
+            System.out.println("Succesfully Delete");
+        } else {
+            System.out.println("Unsuccessful Delete");
+        }
+        return removed;
+    }
+
+    public void updatePhoneNumber(String newPhone) {
+        if (newPhone == null || newPhone.trim().isEmpty()) {
+            throw new IllegalArgumentException("Phone number cannot be empty.");
+        }
+        this.phone = newPhone;
     }
     @Override
     public void processOrder() {
