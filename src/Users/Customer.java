@@ -1,4 +1,8 @@
 package Users;
+
+import StorageUnits.Database;
+import StorageUnits.Inventory;
+
 public class Customer extends User {
 
     private String phone;
@@ -44,9 +48,9 @@ public class Customer extends User {
         System.out.println("Customer created: " + getUserName());
     }
     @Override
-    public void processOrder() {
+    public void processOrder(Inventory inv, Database db) {
         incrementOrder();
-        System.out.println(getUserName() + " placed an order. Total orders: " + orderCount);
+        System.out.println(inv.toString() + db.toString());
     } 
     
     @Override

@@ -25,7 +25,7 @@ public abstract class User {
     }
 
     abstract public void createUser();
-    abstract public void processOrder();
+    abstract public void processOrder(Inventory inv, Database db);
 
     public String welcomeMessage(){
         return "Welcome, " + this.userName + "!";

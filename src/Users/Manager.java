@@ -42,8 +42,8 @@ public class Manager extends User
 
         System.out.println("New Manager " + managerName + " added successfully! Welcome ");
     }
-    
-    public void processOrder(Order order, Inventory inv, Database db) {
+    @Override
+    public void processOrder(Inventory inv, Database db) {
         Scanner scnr = new Scanner(System.in);
         boolean exit = false;
 
@@ -140,12 +140,6 @@ public class Manager extends User
             return;
         }
         inv.increaseStock(foodItem,addAmt);
-    }
-
-    @Override
-    public void processOrder()
-    {
-        System.out.println("Manager is certainly processing an order...");
     }
 
     @Override
