@@ -42,7 +42,7 @@ public class Order implements Comparable<Order>
     @Override
     public String toString()
     {
-        return "Order #" + orderID + " by " + customer.getUserName() + "\nOrder contents: " + finalOrder.toString() + "\nCost: $" + finalPrice;
+    return String.format("Order #%d by %s%nOrder contents: %s%nCost: $%.2f", orderID,customer.getUserName(),finalOrder,finalPrice);
     }
 
     @Override

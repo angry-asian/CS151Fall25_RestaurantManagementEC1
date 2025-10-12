@@ -79,18 +79,15 @@ public final class OrderCheckout {
     
         for (FoodItem currItem : orderItems.keySet()) {
             int quantity = orderItems.get(currItem);
-            String itemAndCost = currItem.nameAndCost();
-    
-            receipt += "\n" + itemAndCost + "\n";
-            receipt += "\tQuantity: " + quantity;
+            receipt += String.format("\n%s == $%.2f (Quantity: %d)", currItem.getName().trim(), currItem.getPrice(), quantity);
         }
 
         double subtotal = calculateSubtotal();
         double afterDiscount = subtotal - calculateDiscountAmount(subtotal);
-        receipt += "\n\nSubtotal:\t$" + subtotal;
-        receipt += "\nDiscount:\t-$" + calculateDiscountAmount(subtotal);
-        receipt += "\nTax:\t+$" + calculateTax(afterDiscount);
-        receipt += "\n\nTotal:\t+$" + calculateTotal() + "\n";
+        receipt += String.format("\n\nSubtotal:   \t$%.2f", subtotal);
+        receipt += String.format("\nDiscount:\t-$%.2f", calculateDiscountAmount(subtotal));
+        receipt += String.format("\nTax:      \t+$%.2f", calculateTax(afterDiscount));
+        receipt += String.format("\n\nTotal:    \t+$%.2f%n", calculateTotal());
 
         return receipt;
     }
@@ -179,4 +176,3 @@ public final class OrderCheckout {
     }
 
 }
-

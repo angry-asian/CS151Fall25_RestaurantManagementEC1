@@ -76,7 +76,6 @@ public class Customer extends User {
             Order order = oc.createOrder(this);
             db.addOrder(order);
             incrementOrder();
-            System.out.println(inv.toString() + db.toString());
         }
         catch(IllegalAccessException e) {
             System.out.println("Order placement failed. Please start a new order.");
