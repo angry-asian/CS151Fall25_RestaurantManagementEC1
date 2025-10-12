@@ -29,8 +29,6 @@ public final class OrderCheckout {
         }
         this.orderingCust = orderingCust;
         Order order = new Order(calculateTotal(), orderingCust, new HashMap<>(getOrderItems()));
-        getOrderItems().clear();
-        this.finalOrderCost = 0;
         return order;
     }
 
