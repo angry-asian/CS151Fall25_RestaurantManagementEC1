@@ -89,11 +89,4 @@ public class Manager extends User
         }
         inv.increaseStock(foodItem,addAmt);
     }
-
-    @Override
-    public String toString()
-    {
-        return "Manager[Name= " + getUserName() + ", Admin Pin= " + adminPIN + "]";
-    }
-
 }

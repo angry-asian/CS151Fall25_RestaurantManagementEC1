@@ -18,11 +18,11 @@ public class Main{
         boolean sixseven = true;
         while(sixseven) {
             System.out.println("\n--- Restaurant Management System ---");
-            System.out.println("Type 1 to Run App or type 'EXIT' to quit program.");
-            System.out.print("Select: ");
+            System.out.println("Type [1] to Run App or type [EXIT] to quit program anytime.");
+            System.out.print("\n\nSelect: ");
             String choice = sc.nextLine().trim();
             if(choice.equals("1")) {
-                System.out.println("\nStarting application UI\n");
+                System.out.println("Starting application UI\n");
                 try {
                     UI.runUI(db, inv, oc);
                 } 

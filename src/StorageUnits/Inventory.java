@@ -27,8 +27,8 @@ public class Inventory implements Storage {
         for (String key : stock.keySet()) {
             stock.put(key, stock.get(key) + 10);
         }
-        System.out.println("Restocked food item by a count of 10");
     }
+    
     public void stockClearAll(){
         for (String key : stock.keySet()) {
             stock.put(key, 0);

@@ -95,8 +95,6 @@ public class Database implements Storage {
         return managers.remove(username) != null;
     }
 
-
-
     
     public Map<String, Customer> getAllCustomers()
     {
@@ -134,21 +132,20 @@ public class Database implements Storage {
 
 
 
-    public void clearManager()
-    {
-        managers.clear();
-        System.out.println("All the customers are cleared from the database.");
-    }
+    // public void clearManager()
+    // {
+    //     managers.clear();
+    //     System.out.println("All the customers are cleared from the database.");
+    // }
 
 
 
 
     public void clearCustomer(){
         customers.clear();
-        System.out.println("All the admins are cleared from the database.");
+        System.out.println("\nAll the customer are cleared from the database.");
     }
 
-    // Order
 
     public void addOrder(Order order) throws ExceededCapacityException
     {
@@ -232,7 +229,7 @@ public class Database implements Storage {
         String target = itemName.trim();
 
         for(FoodItem currItem: catalog){
-            if(currItem.getName().equalsIgnoreCase(target)){
+            if(currItem.getName().trim().equalsIgnoreCase(target)){
                 currItem.updatePrice(priceNew);
                 return;
             }
@@ -282,6 +279,7 @@ public class Database implements Storage {
         System.out.println("Completed Orders: " + completedOrders.size());
         System.out.println("Total Revenue: " + totalRevenue);
     }
+    
     public void menuDisplay(Inventory inv){
         java.util.List<StorageUnits.FoodItem> items = new java.util.ArrayList<>(catalog);
         System.out.println("\n----- Restaurant menu -----");

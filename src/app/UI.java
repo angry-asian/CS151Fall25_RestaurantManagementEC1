@@ -29,9 +29,9 @@ public abstract class UI {
         while (running) {
             System.out.println("\n=== Restaurant ===");
             System.out.println("Please select what type of user you are:");
-            System.out.println("1) Customer");
-            System.out.println("2) Employee");
-            System.out.println("Please type EXIT to quit\n");
+            System.out.println("[1] Customer");
+            System.out.println("[2] Employee");
+            System.out.println("[EXIT]");
             System.out.println(msg);
             System.out.print("Select an option: ");
 
@@ -68,10 +68,10 @@ public abstract class UI {
         {
             System.out.println();
             System.out.println("\n--- Customer ---");
-            System.out.println("1) New Customer");
-            System.out.println("2) Returning Customer");
-            System.out.println("b) Back");
-            System.out.println("Type 'EXIT' to quit\n");
+            System.out.println("[1] New Customer");
+            System.out.println("[2] Returning Customer");
+            System.out.println("[3] Back");
+            System.out.println("[EXIT]\n");
             System.out.print("Choose an option: ");
 
             String input = sc.nextLine().trim();
@@ -79,12 +79,13 @@ public abstract class UI {
 
             if (input.equals("1")) 
             {
-                System.out.println("Creating new customer profile\n");
+
+                System.out.println("\n\n==== Account Register ===\n");
                 System.out.print("Enter your name: ");
                 String name = sc.nextLine().trim();
                 if (exitTyped(name)) return;
 
-                System.out.print("Enter your phone number: (###-###-####): ");
+                System.out.print("Enter your phone number: (###-###-####) ");
                 String phone = sc.nextLine().trim();
 
                 if (exitTyped(phone)) return; 
@@ -97,12 +98,12 @@ public abstract class UI {
                 Customer newCustomer = new Customer(name, phone);
                 db.addCustomer(newCustomer);
                 cust = newCustomer;
-                System.out.println("\n" + cust.welcomeMessage());
+                System.out.println("\n\n" + cust.welcomeMessage());
 
             } 
             else if (input.equals("2")) 
             {
-                System.out.println("Enter your phone number:");
+                System.out.println("Enter your phone number: (###-###-####)");
                 String phone = sc.nextLine().trim();
                 if (exitTyped(phone)) return;
                 cust = db.getCustByPhone(phone);
@@ -137,12 +138,12 @@ public abstract class UI {
             while (inSession && running) 
             {
                 System.out.println();
-                System.out.println("1) View menu");
-                System.out.println("2) View Cart");
-                System.out.println("3) Placeing the order");
-                System.out.println("4) Delete Account");
-                System.out.println("b) Back");
-                System.out.println("EXIT\n");
+                System.out.println("[1] View menu");
+                System.out.println("[2] View Cart");
+                System.out.println("[3] Placeing the order");
+                System.out.println("[4] Delete Account");
+                System.out.println("[b] Back");
+                System.out.println("[EXIT]\n");
                 System.out.print("Choose an option: ");
                 
                 String choice = sc.nextLine().trim();
@@ -166,10 +167,14 @@ public abstract class UI {
                             System.out.printf("%-4d %-27s | $%-5.2f | %-5d%n",
                                     (i + 1), f.getName(), f.getPrice(), stock);
                         }
-                        System.out.println("\nSelect an item to add to your cart.");
-                        System.out.print("Enter the item number: ");
+                        System.out.println("\nType [b] to back");
+                        System.out.print("\n\nEnter the item # to add to your cart: ");
                         exitCheckString = sc.nextLine().trim();
                         if (exitTyped(exitCheckString)) return; 
+                        if (exitCheckString.equals("b"))
+                        {
+                            break;
+                        }
                         int index;
                         try 
                         { 
@@ -211,9 +216,10 @@ public abstract class UI {
                         }
 
                         oc.addToOrder(selected, quantity);
-                        System.out.println("Added to cart: " + selected.getName() + " x" + quantity);
+                        System.out.println("Added to cart: " + selected.getName().trim() + " x" + quantity + "\n\n");
                         break;
                     }
+
 
                     case "2": {
                         if (oc.getOrderItems().isEmpty()) 
@@ -223,7 +229,7 @@ public abstract class UI {
                         else 
                         {
                             System.out.println("\n--- Your Cart ---");
-                            System.out.printf("%-4s %-25s | %-8s | %-6s%n", "#", "Item", "Quantity", "Price");
+                            System.out.printf("%-4s %-27s | %-8s | %-6s%n", "#", "Item", "Quantity", "Price");
                             System.out.println("-----------------------------------------------");
 
                             List<Map.Entry<FoodItem, Integer>> cartEntries = new ArrayList<>(oc.getOrderItems().entrySet());
@@ -235,7 +241,7 @@ public abstract class UI {
                                 int qty = entry.getValue();
                                 double lineTotal = f.getPrice() * qty;
                                 subtotal += lineTotal;
-                                System.out.printf("%-4d %-25s | %-8d | $%-5.2f%n", (i + 1), f.getName(), qty, lineTotal);
+                                System.out.printf("%-4d %-27s | %-8d | $%-5.2f%n", (i + 1), f.getName(), qty, lineTotal);
                             }
 
                             System.out.printf("\nSubtotal: $%.2f%n", subtotal);
@@ -287,6 +293,7 @@ public abstract class UI {
                     }
 
 
+
                     case "3": 
                     {
                         if (oc.getOrderItems().isEmpty()) 
@@ -312,15 +319,16 @@ public abstract class UI {
                         }
                         break;
                     }
+
+
                     case "4": 
                     {
-                        System.out.println("\nConfirm Account Deletion. Type 'y' to confirm: ");
+                        System.out.print("\nConfirm Account Deletion. Type 'y' to confirm: ");
                         String confirmation = sc.nextLine().trim();
                         exitCheckString = confirmation;
                         if (exitTyped(exitCheckString)) return; 
                         if (confirmation.equalsIgnoreCase("y")) {
                             cust.deleteUser(db);
-                            System.out.println("Account deleted");
                             inSession = false;
                         }
                         break;
@@ -354,7 +362,7 @@ public abstract class UI {
             System.out.println();
             System.out.println("\n--- Employee ---");
             System.out.println("Please enter your Username:\n");
-            System.out.println("Type 'b' for Back, 'EXIT' to quit \n");
+            System.out.println("Type [b] for Back, [EXIT] to quit \n");
 
             System.out.print("Username: ");
             String username = sc.nextLine().trim();
@@ -394,7 +402,7 @@ public abstract class UI {
                 }
 
                 if (db.verifyManagerCredentials(user.getUserName(), pinVal)) {
-                    System.out.println("\nWelcome, " + user.getUserName() + "!");
+                    System.out.println("\n\n" + user.welcomeMessage());
                     loggedIn = true;
                 } 
                 else {
@@ -405,45 +413,50 @@ public abstract class UI {
             if (!inEmployeeUser || !running) continue;
         }
 
-        System.out.println();
-        System.out.println("\n1) View Menu");
-        System.out.println("2) Change Menu Price");
-        System.out.println("3) View Inventory");
-        System.out.println("4) Increase Inventory Stock");
-        System.out.println("5) View Orders");
-        System.out.println("6) Process Order");
-        System.out.println("7) View Database Info");
-        System.out.println("8) Delete Customer Profile");
-        System.out.println("b) Back");
-        System.out.println("e) EXIT\n");
+
+        System.out.println("=== Manager Page ===");
+        System.out.println("\n[1] Edit/View Menu");
+        System.out.println("[2] View Inventory");
+        System.out.println("[3] Increase Inventory Stock");
+        System.out.println("[4] View Orders");
+        System.out.println("[5] Process Order");
+        System.out.println("[6] View Database Info");
+        System.out.println("[7] Delete Customer Profile");
+        System.out.println("[b] Back");
+        System.out.println("[EXIT]\n");
         System.out.print("Option: ");
 
         String input = sc.nextLine().trim();
         if (exitTyped(input)) return;
         switch (input) {
-            case "1": {
-                db.menuDisplay(inv);
-                break;
-            }
 
-            case "2": {
+            case "1": {
                 java.util.List<FoodItem> items = new java.util.ArrayList<>(db.getCatalog());
                 if (items.isEmpty()) {
                     System.out.println("Menu is empty.");
                     break;
                 }
-                        System.out.println("\n----- Restaurant menu -----");
-                        System.out.printf("%-4s %-27s | %-6s | %-5s%n", "#", "Item", "Price", "Stock");
-                        System.out.println("-----------------------------------------------");
-                        for (int i = 0; i < items.size(); i++) 
-                        {
-                            FoodItem f = items.get(i);
-                            int stock = inv.getStock(f.getName());
-                            System.out.printf("%-4d %-27s | $%-5.2f | %-5d%n",
-                                    (i + 1), f.getName(), f.getPrice(), stock);
-                        }
+                    System.out.println("\n----- Restaurant menu -----");
+                    System.out.printf("%-4s %-27s | %-6s | %-5s%n", "#", "Item", "Price", "Stock");
+                    System.out.println("-----------------------------------------------");
+                    for (int i = 0; i < items.size(); i++) 
+                    {
+                        FoodItem f = items.get(i);
+                        int stock = inv.getStock(f.getName());
+                        System.out.printf("%-4d %-27s | $%-5.2f | %-5d%n",
+                                (i + 1), f.getName(), f.getPrice(), stock);
+                    }
 
-                System.out.print("Enter item number to change price: ");
+                    System.out.println("Type [e] to edit price, [b] to back.");
+
+                    String check = sc.nextLine().trim();
+                    if (exitTyped(check)) return;
+                    else if (check.equals("b")) {
+                        break;
+                    } 
+                    else if (check.equals("e")) 
+                    {
+                                        System.out.print("Enter item number to change price: ");
                 int index;
                 try { 
                     index = Integer.parseInt(sc.nextLine().trim()); 
@@ -460,11 +473,11 @@ public abstract class UI {
                 FoodItem selected = items.get(index - 1);
 
                 System.out.print("Enter new price: ");
-                String check = sc.nextLine().trim();
+                String priceCheck = sc.nextLine().trim();
                 if (exitTyped(check)) return;
                 double newPrice;
                 try { 
-                    newPrice = Double.parseDouble(sc.nextLine().trim()); 
+                    newPrice = Double.parseDouble(priceCheck); 
                 }
                 catch (NumberFormatException e) { 
                     System.out.println("Invalid price."); 
@@ -477,21 +490,28 @@ public abstract class UI {
 
                 try {
                     db.updateItemPrice(selected.getName(), newPrice);
-                    System.out.println("Updated price for " + selected.getName() + " to $" + newPrice);
+                    System.out.println("\n\nUpdated price for " + selected.getName() + " to [ $" + newPrice + " ]\n\n");
                 } 
                 catch (Exception e) {
                     System.out.println("Update failed: " + e.getMessage());
                 }
+
+                    }
                 break;
             }
 
-            case "3": {
+            case "2": {
                 System.out.println();
                 inv.displayStorageInfo();
+                System.out.println(" \n Type [a] to add item to inventory, [b] to back. ");
+                String check = sc.nextLine().trim();
+                
+                
                 break;
             }
 
-            case "4": {
+
+            case "3": {
                 java.util.List<FoodItem> items = new java.util.ArrayList<>(db.getCatalog());
                 if (items.isEmpty()) {
                     System.out.println("Menu is empty.");
@@ -499,22 +519,20 @@ public abstract class UI {
                 }
 
                 System.out.println("\n----- Restaurant menu -----");
-                System.out.printf("%-4s %-25s | %-6s | %-5s%n", "#", "Item", "Price", "Stock");
+                System.out.printf("%-4s %-27s | %-6s | %-5s%n", "#", "Item", "Price", "Stock");
                 System.out.println("-----------------------------------------------");
                 for (int i = 0; i < items.size(); i++) {
                     FoodItem f = items.get(i);
                     int stock = inv.getStock(f.getName());
-                    System.out.printf("%-4d %-25s | $%-5.2f | %-5d%n", (i + 1), f.getName(), f.getPrice(), stock);
+                    System.out.printf("%-4d %-27s | $%-5.2f | %-5d%n", (i + 1), f.getName(), f.getPrice(), stock);
                 }
-
-
                 
                 System.out.print("Enter item number to restock: ");
                 String check = sc.nextLine().trim();
                 if (exitTyped(check)) return;
                 int index;
                 try { 
-                    index = Integer.parseInt(sc.nextLine().trim()); 
+                    index = Integer.parseInt(check); 
                 }
                 catch (NumberFormatException e) { 
                     System.out.println("Invalid selection."); 
@@ -547,7 +565,7 @@ public abstract class UI {
                 break;
             }
 
-            case "5": {
+            case "4": {
                 var all = db.getAllOrders();
                 if (all == null || all.isEmpty()) {
                     System.out.println("No orders yet.");
@@ -561,7 +579,7 @@ public abstract class UI {
                 break;
             }
 
-            case "6": {
+            case "5": {
                 java.util.Map<Integer, OrderSystem.Order> all = db.getAllOrders();
                 if (all == null || all.isEmpty()) {
                     System.out.println("No orders to process.");
@@ -602,28 +620,43 @@ public abstract class UI {
                     System.out.println("Order not found.");
                 }
                 break;
+
+    
             }
-            case "7":{
+            case "6":{
                 db.displayStorageInfo();
+                System.out.println("\n\n");
                 break;
             }
-            case "8": {
+            case "7": {
                 System.out.println("\n--- Delete Customer Profile ---");
                 System.out.println("List of Customers:");
-
                 for (Customer c : db.getAllCustomers().values()) {
                     System.out.println(" - " + c.getUserName() + " (" + c.getPhoneNumber() + ")");
                 }
 
+                System.out.println("\nType [c] to clear all, [b] to go back or");
+
                 System.out.print("Enter customer's phone number to delete: ");
                 String phone = sc.nextLine().trim();
-                if (exitTyped(phone)) return;
+
+                if(phone == "b")
+                {
+                    break;
+                }
+
+                if(phone.equals("c"))
+                {
+                    db.clearCustomer();
+                    break;
+                }
+                else if (exitTyped(phone)) return;
+
                 Customer cust = db.getCustByPhone(phone);
                 if (cust == null) {
                     System.out.println("No customer found with that phone number.");
                     break;
                 }
-
                 System.out.println("Confirm deletion of customer " + cust.getUserName() + ". Type 'y' to confirm: ");
                 String confirmation = sc.nextLine().trim();
                 if (exitTyped(confirmation)) return;
