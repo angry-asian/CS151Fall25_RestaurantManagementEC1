@@ -138,12 +138,12 @@ public abstract class UI {
             while (inSession && running) 
             {
                 System.out.println();
-                System.out.println("[1] View menu");
-                System.out.println("[2] View Cart");
-                System.out.println("[3] Placeing the order");
-                System.out.println("[4] Delete Account");
-                System.out.println("[b] Back");
-                System.out.println("[EXIT]\n");
+                System.out.println("1) View menu");
+                System.out.println("2) View Cart");
+                System.out.println("3) Placeing the order");
+                System.out.println("4) Delete Account");
+                System.out.println("b) Back");
+                System.out.println("EXIT\n");
                 System.out.print("Choose an option: ");
                 
                 String choice = sc.nextLine().trim();
