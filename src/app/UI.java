@@ -604,12 +604,8 @@ public abstract class UI {
                     System.out.println("Invalid number."); 
                     break; 
                 }
-                if (pick < 1 || pick > ids.size()) { 
-                    System.out.println("Invalid selection."); 
-                    break; 
-                }
 
-                int idToRemove = ids.get(pick - 1);
+                int idToRemove = ids.get(pick);
                 OrderSystem.Order removed = all.remove(idToRemove);
                 if (removed != null) {
                     System.out.println("Order " + idToRemove + " processed.");

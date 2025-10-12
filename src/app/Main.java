@@ -17,29 +17,16 @@ public class Main{
         Scanner sc = new Scanner(System.in);
         boolean sixseven = true;
         while(sixseven) {
-            System.out.println("\n--- Restaurant Management System ---");
-            System.out.println("Type [1] to Run App or type [EXIT] to quit program anytime.");
-            System.out.print("\n\nSelect: ");
-            String choice = sc.nextLine().trim();
-            if(choice.equals("1")) {
-                System.out.println("Starting application UI\n");
-                try {
-                    UI.runUI(db, inv, oc);
-                } 
-                catch (ExceededCapacityException e) {
-                    System.out.println("Exception: " + e.getMessage());
-                }
-                break;
+            System.out.println("\n--- Restaurant Management  ---");
+            System.out.println("\n---  Food Ordering System  ---");
+            try {
+                UI.runUI(db, inv, oc);
+            } 
+            catch (ExceededCapacityException e) {
+                System.out.println("Exception: " + e.getMessage());
             }
-            else if(choice.equalsIgnoreCase("EXIT")) {
-                System.out.println("\nGoodbye.\n");
-                break;
-            }
-            else
-            {
-                System.out.println("Invalid choice. Please enter 1 or EXIT.");
-            }
-        sc.close();
+            sixseven = false;
         }
+        sc.close();
     }
 }

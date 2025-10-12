@@ -14,7 +14,7 @@ public final class OrderCheckout {
 
     private final double SALES_TAX = 0.0925;
     private final double LOYAL_CUST_DISCOUNT = 0.1;
-    private final int MIN_LOYAL_CUST_ORDERS = 10;
+    private final int MIN_LOYAL_CUST_ORDERS = 2;
 
     public OrderCheckout(){
         orderItems = new HashMap<>();
