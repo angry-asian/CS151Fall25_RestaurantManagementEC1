@@ -43,7 +43,7 @@ public abstract class UI {
                     customerUser(sc, db, inv, catalog, oc);
                     break;
                 case "2":
-                    employeeUser(sc, db, inv, catalog);
+                    managerUser(sc, db, inv, oc, catalog);
                     break;
                 case "EXIT":
                     running = false;
@@ -351,13 +351,13 @@ public abstract class UI {
 
     // EMPLOYEE
 
-    private static void employeeUser(Scanner sc, Database db, Inventory inv, TreeSet<FoodItem> catalog){
-    boolean inEmployeeUser = true;
+    private static void managerUser(Scanner sc, Database db, Inventory inv, OrderCheckout oc, TreeSet<FoodItem> catalog){
+    boolean inManagerUser = true;
     boolean loggedIn = false;
     Manager manag = null;
     String exitCheckString;
 
-    while (inEmployeeUser && running) {
+    while (inManagerUser && running) {
         if (!loggedIn) {
             System.out.println();
             System.out.println("\n--- Employee ---");
@@ -369,7 +369,7 @@ public abstract class UI {
             exitCheckString = username;
             if (exitTyped(exitCheckString)) return; 
             if (username.equalsIgnoreCase("b")) {
-                inEmployeeUser = false;
+                inManagerUser = false;
                 continue;
             }
 
@@ -384,7 +384,7 @@ public abstract class UI {
                 String pin = sc.nextLine().trim();
 
                 if (pin.equalsIgnoreCase("b")) {
-                    inEmployeeUser = false;
+                    inManagerUser = false;
                     break;
                 } 
                 else if (pin.equals("EXIT")) {
@@ -410,7 +410,7 @@ public abstract class UI {
                 }
             }
 
-            if (!inEmployeeUser || !running) continue;
+            if (!inManagerUser || !running) continue;
         }
 
 
@@ -588,13 +588,13 @@ public abstract class UI {
                 java.util.Collections.sort(ids);
 
                 System.out.println("\n--- Orders ---");
-                for (int i = 0; i < ids.size(); i++) {
-                    int id = ids.get(i);
-                    System.out.println((i + 1) + ") ID " + id + " -> " + all.get(id));
+                for (int id : ids) {
+                    System.out.println("ID " + id + " -> " + all.get(id));
                 }
 
-                System.out.print("Enter number to process: ");
+                System.out.print("Enter Order ID to select (or [b] back): ");
                 String check = sc.nextLine().trim();
+                if (check.equalsIgnoreCase("b")) break;
                 if (exitTyped(check)) return;
                 int pick;
                 try { 
@@ -604,14 +604,30 @@ public abstract class UI {
                     System.out.println("Invalid number."); 
                     break; 
                 }
+                if (!all.containsKey(pick)) {
+                    System.out.println("Order ID not found.");
+                    break;
+                }
 
-                int idToRemove = ids.get(pick);
-                OrderSystem.Order removed = all.remove(idToRemove);
-                if (removed != null) {
-                    System.out.println("Order " + idToRemove + " processed.");
+                System.out.print("Choose action: [p] Complete (process)  [c] Cancel  [b] Back: ");
+                String act = sc.nextLine().trim();
+                if (exitTyped(act)) return;
+                if (act.equalsIgnoreCase("b")) break;
+
+                if ("p".equalsIgnoreCase(act)) {
+                    manag.processOrder(inv, db, oc);
+                } 
+                else if ("c".equalsIgnoreCase(act)) {
+                    boolean removed = db.removeOrder(pick);
+                    if (removed) {
+                        System.out.println("Order " + pick + " cancelled.");
+                    } 
+                    else {
+                        System.out.println("Order not found.");
+                    }
                 } 
                 else {
-                    System.out.println("Order not found.");
+                    System.out.println("Invalid action.");
                 }
                 break;
 
@@ -669,7 +685,7 @@ public abstract class UI {
                 if (exitTyped(exitCheckString)) return; 
                 if (confirmation.equalsIgnoreCase("y")) {
                     manag.deleteUser(db);
-                    inEmployeeUser = false;
+                    inManagerUser = false;
                 }
                 break;
             }
@@ -710,7 +726,7 @@ public abstract class UI {
             }
 
             case "b":
-                inEmployeeUser = false;
+                inManagerUser = false;
                 break;
             case "EXIT":
                 running = false;

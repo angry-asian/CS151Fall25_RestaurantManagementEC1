@@ -44,12 +44,16 @@ public class Manager extends User
     
     @Override
     public void processOrder(Inventory inv, Database db, OrderCheckout oc) {
+        if (oc != null && !oc.getOrderItems().isEmpty()) {
+                System.out.println("Cannot begin processing — an active checkout still contains items.");
+                System.out.println("Please have the customer complete or cancel their checkout first.");
+                return;
+            }
         Order currentOrder = db.getMostRecentOrder();
         if (currentOrder == null) {
             System.out.println("No orders to process.");
             return;    
         }
-        
         for (Map.Entry<FoodItem, Integer> stockInOrder : currentOrder.getFinalOrder().entrySet()){
             FoodItem item = stockInOrder.getKey();
             int quantity = stockInOrder.getValue();

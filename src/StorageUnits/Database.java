@@ -184,14 +184,10 @@ public class Database implements Storage {
         return null;
     }
 
-
-
-
-    public void removeOrder(int orderID)
-    {
-        orders.remove(orderID);
+    public boolean removeOrder(int orderId) {
+        Order o = orders.remove(orderId);
+        return (o != null);
     }
-
     // Catalog
 
     public TreeSet<FoodItem> getCatalog()
@@ -277,7 +273,7 @@ public class Database implements Storage {
         System.out.println("Customers: " + customers.size());
         System.out.println("Orders: " + orders.size());
         System.out.println("Completed Orders: " + completedOrders.size());
-        System.out.println("Total Revenue: " + totalRevenue);
+        System.out.println(String.format("Total Revenue: $%.2f", totalRevenue));
     }
     
     public void menuDisplay(Inventory inv){
