@@ -8,7 +8,7 @@ If you are a customer, the program will ask for a phone number and create an acc
 
 If you are a manager, the program requires a username and PIN, preventing signing in unless one matches within the database. Once the login is successful, managers will have the opportunity to create a new account, delete their existing account, change the prices of food, 
 
-—------------------------------------------
+—------------------------------------------—------------------------------------------
 
 Design:
 
@@ -22,7 +22,7 @@ The customer then communicates with OrderCheckout, where OrderCheckout houses te
 
 Manager has the capability of changing prices, increasing the stock in Inventory, and processing created orders, choosing whether to confirm or deny the Orders in the Database from going through. 
 
-—------------------------------------------
+—------------------------------------------—------------------------------------------
 
 Installation Instructions:
 
@@ -40,7 +40,7 @@ java app.Main
 #4 Follow the instructions on terminal
 
 
-—------------------------------------------
+—------------------------------------------—------------------------------------------
 
 Usage:
 
@@ -51,7 +51,7 @@ Then, the user can choose whether they are a customer or a manager. If the user 
 If the user selects a manager, they will be prompted to input a Manager username and PIN, preventing them from logging in if those parameters are not met. Once the login section is complete, the user will enter the Manager page, allowing the user to look at information in the inventory and database, while being able to process orders, either deleting or confirming the order. The manager can also delete Customers, add new Managers, and delete the current Manager.
 
 
-—------------------------------------------
+—------------------------------------------—------------------------------------------
 
 Contributions:
 
