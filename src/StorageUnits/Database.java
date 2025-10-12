@@ -215,11 +215,6 @@ public class Database implements Storage {
         return totalRevenue;
     }
     // Stock
-    public void increaseStock(String itemName, int amount)
-    {
-        System.out.println("Increased stock of " + itemName + " by " + amount + "units.");
-    }
-
     @Override
     public void displayStorageInfo() {
         System.out.println("Managers: " + managers.size());
