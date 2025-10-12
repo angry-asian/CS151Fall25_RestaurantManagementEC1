@@ -6,7 +6,6 @@ import StorageUnits.Inventory;
 
 public abstract class User {
     public String userName;
-    protected int userID;
 
     public User() {}
 
