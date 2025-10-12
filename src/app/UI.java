@@ -354,7 +354,7 @@ public abstract class UI {
     private static void employeeUser(Scanner sc, Database db, Inventory inv, TreeSet<FoodItem> catalog){
     boolean inEmployeeUser = true;
     boolean loggedIn = false;
-    Manager user = null;
+    Manager manag = null;
     String exitCheckString;
 
     while (inEmployeeUser && running) {
@@ -373,8 +373,8 @@ public abstract class UI {
                 continue;
             }
 
-            user = db.getManagerByUsername(username);
-            if (user == null) {
+            manag = db.getManagerByUsername(username);
+            if (manag == null) {
                 System.out.println("\nUsername unmatch!!!");
                 continue;
             }
@@ -401,8 +401,8 @@ public abstract class UI {
                     continue;
                 }
 
-                if (db.verifyManagerCredentials(user.getUserName(), pinVal)) {
-                    System.out.println("\n\n" + user.welcomeMessage());
+                if (db.verifyManagerCredentials(manag.getUserName(), pinVal)) {
+                    System.out.println("\n\n" + manag.welcomeMessage());
                     loggedIn = true;
                 } 
                 else {
@@ -423,6 +423,7 @@ public abstract class UI {
         System.out.println("[6] View Database Info");
         System.out.println("[7] Delete Customer Profile");
         System.out.println("[8] Delete Manager Profile");
+        System.out.println("[9] Create Manager Profile");
         System.out.println("[b] Back");
         System.out.println("[EXIT]\n");
         System.out.print("Option: ");
@@ -671,10 +672,45 @@ public abstract class UI {
                 exitCheckString = confirmation;
                 if (exitTyped(exitCheckString)) return; 
                 if (confirmation.equalsIgnoreCase("y")) {
-                    user.deleteUser(db);
+                    manag.deleteUser(db);
                     inEmployeeUser = false;
                 }
                 break;
+            }
+            case "9":{
+                System.out.println("\n\n==== Account Register ===\n");
+                System.out.print("Enter new username name: ");
+                String userName = sc.nextLine().trim();
+                if (exitTyped(userName)) return;
+                if (userName.isEmpty()) {
+                    System.out.println("Username cannot be empty.");
+                    break;
+                }
+                if (db.getManagerByUsername(userName) != null) 
+                {
+                    System.out.println("Manager already exists");
+                    break;
+                }
+                System.out.print("Enter new PIN: ");
+                String stringPIN = sc.nextLine().trim();
+                if (exitTyped(stringPIN)) return; 
+                int newPin;
+                try {
+                    newPin = Integer.parseInt(stringPIN);
+                } 
+                catch (NumberFormatException e) {
+                    System.out.println("PIN must be digits only.");
+                    break;
+                }
+                Manager newManager = new Manager(userName, newPin);
+                try {
+                    db.addManager(newManager.getUserName(), newManager);
+                } catch (ExceededCapacityException e) {
+                    System.out.println("Cannot add manager: database at maximum capacity.");
+                    break; 
+                }
+                manag = newManager;
+                System.out.println("\n\n" + manag.welcomeMessage());
             }
 
             case "b":
