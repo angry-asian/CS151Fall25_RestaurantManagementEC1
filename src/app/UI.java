@@ -7,7 +7,8 @@ import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
 import Users.Customer;
 import Users.Manager;
-
+import java.util.List;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -136,29 +137,19 @@ public abstract class UI {
             while (inSession && running) 
             {
                 System.out.println();
-                System.out.println("\n1) View menu");
-                System.out.println("2) Placeing the order");
-                System.out.println("3) Delete Account");
+                System.out.println("1) View menu");
+                System.out.println("2) View Cart");
+                System.out.println("3) Placeing the order");
+                System.out.println("4) Delete Account");
                 System.out.println("b) Back");
                 System.out.println("EXIT\n");
                 System.out.print("Choose an option: ");
-
-                if(oc.getOrderItems().isEmpty())
-                {
-                    System.out.println("\n");
-                }
-                else
-                {
-                    System.out.println("\nCurrent Cart: " + oc.getOrderItems().size() + " food items");
-                }
-                    
-
+                
                 String choice = sc.nextLine().trim();
                 switch (choice) 
                 {
                     case "1": 
                     {
-
                         java.util.List<FoodItem> items = new java.util.ArrayList<>(db.getCatalog());
                         if (items.isEmpty()) {
                             System.out.println("Menu is empty.");
@@ -175,7 +166,7 @@ public abstract class UI {
                             System.out.printf("%-4d %-27s | $%-5.2f | %-5d%n",
                                     (i + 1), f.getName(), f.getPrice(), stock);
                         }
-
+                        System.out.println("\nSelect an item to add to your cart.");
                         System.out.print("Enter the item number: ");
                         exitCheckString = sc.nextLine().trim();
                         if (exitTyped(exitCheckString)) return; 
@@ -219,13 +210,84 @@ public abstract class UI {
                             break;
                         }
 
-                        oc.getOrderItems().merge(selected, quantity, Integer::sum);
+                        oc.addToOrder(selected, quantity);
                         System.out.println("Added to cart: " + selected.getName() + " x" + quantity);
                         break;
                     }
 
+                    case "2": {
+                        if (oc.getOrderItems().isEmpty()) 
+                        {
+                            System.out.println("Your cart is empty.");
+                        } 
+                        else 
+                        {
+                            System.out.println("\n--- Your Cart ---");
+                            System.out.printf("%-4s %-25s | %-8s | %-6s%n", "#", "Item", "Quantity", "Price");
+                            System.out.println("-----------------------------------------------");
 
-                    case "2": 
+                            List<Map.Entry<FoodItem, Integer>> cartEntries = new ArrayList<>(oc.getOrderItems().entrySet());
+                            double subtotal = 0.0;
+
+                            for (int i = 0; i < cartEntries.size(); i++) {
+                                Map.Entry<FoodItem, Integer> entry = cartEntries.get(i);
+                                FoodItem f = entry.getKey();
+                                int qty = entry.getValue();
+                                double lineTotal = f.getPrice() * qty;
+                                subtotal += lineTotal;
+                                System.out.printf("%-4d %-25s | %-8d | $%-5.2f%n", (i + 1), f.getName(), qty, lineTotal);
+                            }
+
+                            System.out.printf("\nSubtotal: $%.2f%n", subtotal);
+                            System.out.println("\nEnter [c] to clear cart, [r] to remove an item. [b] to go back.");
+                            System.out.print("Option: ");
+                            String cartChoice = sc.nextLine().trim();
+
+                            switch (cartChoice) {
+                                case "b":
+                                    break;
+                                case "c":
+                                    oc.clearOrder();
+                                    System.out.println("Cart cleared.");
+                                    break;
+                                case "r": {
+                                    if (cartEntries.isEmpty()) {
+                                        System.out.println("Your cart is empty.");
+                                        break;
+                                    }
+                                    System.out.print("Enter item number to remove: ");
+                                    String removeInput = sc.nextLine().trim();
+                                    if (exitTyped(removeInput)) {
+                                        return;
+                                    }
+                                    int removeIndex;
+                                    try {
+                                        removeIndex = Integer.parseInt(removeInput);
+                                    } catch (NumberFormatException e) {
+                                        System.out.println("Invalid selection.");
+                                        break;
+                                    }
+                                    if (removeIndex < 1) {
+                                        System.out.println("Invalid selection.");
+                                        break;
+                                    }
+                                    FoodItem toRemove = cartEntries.get(removeIndex - 1).getKey();
+                                    oc.removeFromOrder(toRemove);
+                                    System.out.println(toRemove.getName() + " removed from cart.");
+                                    break;
+                                }
+                                case "EXIT":
+                                    running = false;
+                                    return;
+                                default:
+                                    System.out.println("Unknown option: " + cartChoice);
+                            }
+                        }
+                        break;
+                    }
+
+
+                    case "3": 
                     {
                         if (oc.getOrderItems().isEmpty()) 
                         {
@@ -250,8 +312,7 @@ public abstract class UI {
                         }
                         break;
                     }
-
-                    case "3": 
+                    case "4": 
                     {
                         System.out.println("\nConfirm Account Deletion. Type 'y' to confirm: ");
                         String confirmation = sc.nextLine().trim();
