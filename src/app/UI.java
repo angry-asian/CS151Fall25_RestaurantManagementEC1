@@ -139,7 +139,7 @@ public abstract class UI {
                 System.out.println();
                 System.out.println("1) View menu");
                 System.out.println("2) View Cart");
-                System.out.println("3) Placeing the order");
+                System.out.println("3) Placing the order");
                 System.out.println("4) Delete Account");
                 System.out.println("b) Back");
                 System.out.println("EXIT\n");
