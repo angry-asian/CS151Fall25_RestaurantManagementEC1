@@ -7,6 +7,7 @@ Slightly misleading in name, our project is an ordering system similar to the li
 If you are a customer, the program will ask for a phone number and create an account for you. Here, you will be able to create an order from a list of menu options, applying a discount if you are a returning customer who has made a previous order. You are also allowed to change your phone number and delete your account.
 
 If you are a manager, the program requires a username and PIN, preventing signing in unless one matches within the database. Once the login is successful, managers will have the opportunity to create a new account, delete their existing account, change the prices of food, 
+
 —------------------------------------------
 
 Design:
