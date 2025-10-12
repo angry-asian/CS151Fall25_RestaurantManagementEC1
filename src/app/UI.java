@@ -70,7 +70,7 @@ public abstract class UI {
             System.out.println("\n--- Customer ---");
             System.out.println("[1] New Customer");
             System.out.println("[2] Returning Customer");
-            System.out.println("[3] Back");
+            System.out.println("[b] Back");
             System.out.println("[EXIT]\n");
             System.out.print("Choose an option: ");
 
