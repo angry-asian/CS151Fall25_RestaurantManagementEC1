@@ -24,18 +24,26 @@ public class Database implements Storage {
         initializeUsers();
     }
 
+
     private void initializeUsers()
     {
         managers.put("johnd", new Manager("johnd",12345));
         customers.put("999-999-9999", new Customer("Example User", "999-999-9999", 3 ));
+        customers.put("888-888-8888", new Customer("Another User", "888-888-8888", 5 ));
+        customers.put("777-777-7777", new Customer("Third User", "777-777-7777", 2 ));
     }
+
+
+
     private void initializeCatalog(){
-        catalog.add(new FoodItem("Pepperoni Pizza", "Hand-tossed crust, mozzarella, pepperoni", 11.49));
+        catalog.add(new FoodItem("Pepperoni Pizza ", "Hand-tossed crust, mozzarella, pepperoni", 11.49));
         catalog.add(new FoodItem("House Salad with Mandarins", "Mixed greens, mandarin oranges, cucumbers, red onion, candied pecans, citrus vinaigrette", 8.49));
-        catalog.add(new FoodItem("Cacio e Pepe", "Spaghetti tossed with pecorino romano and cracked black pepper", 13.49));
-        catalog.add(new FoodItem("Chocolate Lava Cake", "Warm molten-center cake, cocoa dust, vanilla drizzle", 6.25));
-        catalog.add(new FoodItem("Chicken Parmesan", "Crispy breaded chicken, marinara, melted mozzarella, served with spaghetti", 15.49));
+        catalog.add(new FoodItem("Cacio e Pepe ", "Spaghetti tossed with pecorino romano and cracked black pepper", 13.49));
+        catalog.add(new FoodItem("Chocolate Lava Cake ", "Warm molten-center cake, cocoa dust, vanilla drizzle", 6.25));
+        catalog.add(new FoodItem("Chicken Parmesan ", "Crispy breaded chicken, marinara, melted mozzarella, served with spaghetti", 15.49));
     }
+
+
 
     // Manager & Customer
 
@@ -50,6 +58,10 @@ public class Database implements Storage {
             System.out.println("Added customer: " + manag.getUserName());
         }
     }
+
+
+
+
     public void addCustomer(Customer cust) throws ExceededCapacityException
     {
         if(customers.size() > Storage.MAXIMUM_CAPACITY)
@@ -62,6 +74,8 @@ public class Database implements Storage {
         }
     }
 
+
+
     public boolean removeCustomerByPhone(String phone) throws MissingUserException
     {
         if (customers.remove(phone) == null) {
@@ -69,6 +83,10 @@ public class Database implements Storage {
         }
         return customers.remove(phone) != null;
     }
+
+
+
+
     public boolean removeManagerByUsername(String username) throws MissingUserException
     {
         if (managers.remove(username) == null) {
@@ -76,21 +94,36 @@ public class Database implements Storage {
         }  
         return managers.remove(username) != null;
     }
+
+
+
     
+    public Map<String, Customer> getAllCustomers()
+    {
+        return customers;
+    }
+
 
     public Customer getCustByPhone(String phone)
     {
         return customers.get(phone);
     }
 
+
     public static int findCustPrevOrdersByPhone(String phone){
         return customers.get(phone).getOrderCount();
     }
+
+
+
 
     public Manager getManagerByUsername(String username) 
     {
         return managers.get(username);
     }
+
+
+
 
     public boolean verifyManagerCredentials(String username, int pin) 
     {
@@ -98,11 +131,17 @@ public class Database implements Storage {
         return m != null && m.verifyPIN(pin);
     }
 
+
+
+
     public void clearManager()
     {
         managers.clear();
         System.out.println("All the customers are cleared from the database.");
     }
+
+
+
 
     public void clearCustomer(){
         customers.clear();
@@ -122,11 +161,17 @@ public class Database implements Storage {
         }
         
     }
+
+
     
     public Map<Integer, Order> getAllOrders()
     {
         return orders;
     }
+
+
+
+
 
     public Order getMostRecentOrder()
     {
@@ -142,6 +187,9 @@ public class Database implements Storage {
         return null;
     }
 
+
+
+
     public void removeOrder(int orderID)
     {
         orders.remove(orderID);
@@ -154,6 +202,10 @@ public class Database implements Storage {
         return catalog;
     }
 
+
+
+
+
     public static FoodItem itemInCatalog(String itemName){
         FoodItem inCatalog = null;
         for(FoodItem currItem: catalog){
@@ -163,6 +215,10 @@ public class Database implements Storage {
         }
         return inCatalog;
     }
+
+
+
+
 
     public void updateItemPrice(String itemName, double priceNew) throws InvalidValueException
     {
@@ -210,6 +266,9 @@ public class Database implements Storage {
         completedOrders.put(userName,order);
     }
     
+
+
+    
     public double getTotalRevenue()
     {
         return totalRevenue;
@@ -224,14 +283,15 @@ public class Database implements Storage {
         System.out.println("Total Revenue: " + totalRevenue);
     }
     public void menuDisplay(Inventory inv){
+        java.util.List<StorageUnits.FoodItem> items = new java.util.ArrayList<>(catalog);
         System.out.println("\n----- Restaurant menu -----");
-        System.out.printf("%-10s | %-6s | %-5s\n","Item", "Price", "Stock");
-        System.out.println("----------------------------");
-        for(FoodItem itemVal: catalog)
-        {
-            double price = itemVal.getPrice();
-            int stock = inv.getStock(itemVal.getName());
-            System.out.printf("%-10s | $%-5.2f | %-5d\n",itemVal.getName(),price,stock);
+        System.out.printf("%-4s %-27s | %-6s | %-5s%n", "#", "Item", "Price", "Stock");
+        System.out.println("-----------------------------------------------");
+        for (int i = 0; i < items.size(); i++) {
+            FoodItem f = items.get(i);
+            int stock = inv.getStock(f.getName());
+            System.out.printf("%-4d %-27s | $%-5.2f | %-5d%n",
+                    (i + 1), f.getName(), f.getPrice(), stock);
         }
         System.out.println();
     }
