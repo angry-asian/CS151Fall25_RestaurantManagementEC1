@@ -8,6 +8,7 @@ import Users.Customer;
 import Users.Manager;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Queue;
 import java.util.TreeSet;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +18,7 @@ public class Database implements Storage {
     private static Map<String, Customer> customers = new HashMap<>();
     private static Map<Integer, Order> orders = new HashMap<>();
     private static TreeSet<FoodItem> catalog = new TreeSet<FoodItem>();
-    private static Map<String, Order> completedOrders = new HashMap<>();
+    private static Map<Manager, Queue<Order>> completedOrders = new HashMap<>();
     private double totalRevenue = 0.0;
 
     public Database()
@@ -248,11 +249,18 @@ public class Database implements Storage {
 
 
     public void recordOrderHistory(String userName, Order order){
-        if (completedOrders.size() >= Storage.MAXIMUM_CAPACITY) {
-            System.out.println("Cannot record more completed orders than: " + Storage.MAXIMUM_CAPACITY);
-            return;
+        Manager manager = getManagerByUsername(userName);
+        if (completedOrders.size() >= 20) {
+            Queue<Order> recentCompletedOrders = completedOrders.get(manager);
+            recentCompletedOrders.poll();
+            recentCompletedOrders.offer(order);
+            completedOrders.replace(manager, recentCompletedOrders);
         }
-        completedOrders.put(userName,order);
+        else{
+            Queue<Order> newCompletedOrderList = completedOrders.get(manager);
+            newCompletedOrderList.offer(order);
+            completedOrders.replace(manager, newCompletedOrderList);
+        }
     }
     
 

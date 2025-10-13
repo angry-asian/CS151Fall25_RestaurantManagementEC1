@@ -5,18 +5,19 @@ import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
-
 import java.util.Map;
 
 
 public class Manager extends User 
 {
     private int adminPIN;
+    private int ordersFulfilledCount;
 
     public Manager(String userName, int adminPIN) 
     {
         super(userName);
         this.adminPIN = adminPIN;
+        ordersFulfilledCount = 0;
     }
 
     @Override
@@ -63,6 +64,7 @@ public class Manager extends User
         db.updateRevenue(currentOrder.getFinalPrice());
         db.removeOrder(currentOrder.getOrderID());
         db.recordOrderHistory(getUserName(), currentOrder);
+        ordersFulfilledCount++;
         System.out.println("Processed order #" + currentOrder.getOrderID() + " by manager " + getUserName());
     }
 
