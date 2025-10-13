@@ -5,28 +5,29 @@ import StorageUnits.Database;
 import StorageUnits.Inventory;
 
 public abstract class User {
+
     public String userName;
 
-    public User() {}
+    public User() {
+    }
 
     public User(String userName) {
         this.userName = userName;
     }
 
-    public void setUserName(String userName)
-    {
+    public void setUserName(String userName) {
         this.userName = userName;
     }
 
-    public String getUserName()
-    {
+    public String getUserName() {
         return userName;
     }
 
     abstract public void deleteUser(Database db);
+
     abstract public void processOrder(Inventory inv, Database db, OrderCheckout oc);
 
-    public String welcomeMessage(){
+    public String welcomeMessage() {
         return "Welcome, " + this.userName + "!";
     }
 }

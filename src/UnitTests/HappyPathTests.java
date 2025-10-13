@@ -18,9 +18,12 @@ public class HappyPathTests {
         db.getAllOrders().clear();
         inv = new Inventory(db.getCatalog());
     }
+
     private FoodItem findItem(String name) {
         for (FoodItem f : db.getCatalog()) {
-            if (f.getName().equalsIgnoreCase(name)) return f;
+            if (f.getName().equalsIgnoreCase(name)) {
+                return f;
+            }
         }
         return null;
     }

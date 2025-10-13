@@ -1,20 +1,18 @@
 package OrderSystem;
 
-import java.util.HashMap;
 import StorageUnits.FoodItem;
 import Users.Customer;
+import java.util.HashMap;
 
+public class Order implements Comparable<Order> {
 
-public class Order implements Comparable<Order> 
-{
     private double finalPrice;
     private Customer customer;
     private HashMap<FoodItem, Integer> finalOrder = new HashMap<>();
     private int orderID;
-    private static int nextOrderID = 0;
+    private static int nextOrderID = 1;
 
-
-    public Order(double finalPrice, Customer customer, HashMap<FoodItem, Integer> finalOrder){
+    public Order(double finalPrice, Customer customer, HashMap<FoodItem, Integer> finalOrder) {
         this.orderID = nextOrderID;
         this.finalPrice = finalPrice;
         this.customer = customer;
@@ -22,8 +20,7 @@ public class Order implements Comparable<Order>
         nextOrderID++;
     }
 
-    public int getOrderID()
-    {
+    public int getOrderID() {
         return orderID;
     }
 
@@ -40,13 +37,12 @@ public class Order implements Comparable<Order>
     }
 
     @Override
-    public String toString()
-    {
-    return String.format("Order #%d by %s%nOrder contents: %s%nCost: $%.2f", orderID,customer.getUserName(),finalOrder,finalPrice);
+    public String toString() {
+        return String.format("Order #%d by %s%nOrder contents: %s%nCost: $%.2f", orderID, customer.getUserName(), finalOrder, finalPrice);
     }
 
     @Override
-    public int compareTo(Order otherOrder){
+    public int compareTo(Order otherOrder) {
         return orderID - otherOrder.getOrderID();
     }
 }

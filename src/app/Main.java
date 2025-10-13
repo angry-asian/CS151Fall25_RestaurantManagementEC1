@@ -1,21 +1,19 @@
 package app;
 
+import Exceptions.ExceededCapacityException;
+import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
 import StorageUnits.Inventory;
-import OrderSystem.OrderCheckout;
 
-import Exceptions.ExceededCapacityException;
+public class Main {
 
-
-public class Main{
-    public static void main(String[] args){
+    public static void main(String[] args) {
         Database db = new Database();
         Inventory inv = new Inventory(db.getCatalog());
         OrderCheckout oc = new OrderCheckout();
         try {
             UI.runUI(db, inv, oc);
-        } 
-        catch (ExceededCapacityException e) {
+        } catch (ExceededCapacityException e) {
             System.out.println("Exception: " + e.getMessage());
         }
     }

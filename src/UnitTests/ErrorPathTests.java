@@ -52,10 +52,18 @@ public class ErrorPathTests {
         Customer c = new Customer("Temp", "555-555-5555");
         FoodItem f = anyItem();
         for (int i = 0; i <= Storage.MAXIMUM_CAPACITY; i++) {
-            Order o = new Order(1.0, c, new java.util.HashMap<>() {{ put(f, 1); }});
+            Order o = new Order(1.0, c, new java.util.HashMap<>() {
+                {
+                    put(f, 1);
+                }
+            });
             db.addOrder(o);
         }
-        Order extra = new Order(1.0, c, new java.util.HashMap<>() {{ put(f, 1); }});
+        Order extra = new Order(1.0, c, new java.util.HashMap<>() {
+            {
+                put(f, 1);
+            }
+        });
         assertThrows(ExceededCapacityException.class, () -> db.addOrder(extra));
     }
 }

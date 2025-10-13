@@ -11,55 +11,44 @@ public class Customer extends User {
     private String phone;
     private int orderCount;
 
-
-    public Customer(String name, String phoneNum) 
-    {
+    public Customer(String name, String phoneNum) {
         super(name);
         this.phone = phoneNum;
         this.orderCount = 0;
 
     }
 
-    public Customer(String name, String phoneNum, int orderCount) 
-    {
+    public Customer(String name, String phoneNum, int orderCount) {
         super(name);
         this.phone = phoneNum;
         this.orderCount = orderCount;
 
     }
 
-
-    public String getPhoneNumber()
-    {
+    public String getPhoneNumber() {
         return phone;
     }
 
-
-    public boolean isReturningCustomer() 
-    {
+    public boolean isReturningCustomer() {
         return orderCount > 0;
     }
 
-    public int getOrderCount(){
+    public int getOrderCount() {
         return orderCount;
     }
 
-    public void incrementOrder()
-    {
+    public void incrementOrder() {
         orderCount++;
     }
 
-
     @Override
     public void deleteUser(Database db) {
-        try{
+        try {
             System.out.println("Customer: " + userName + " has been deleted");
             db.removeCustomerByPhone(phone);
-        }
-        catch(Exceptions.MissingUserException e){
+        } catch (Exceptions.MissingUserException e) {
             System.out.println("Delete failed: " + e.getMessage());
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             System.out.println("Delete failed: unexpected error.");
         }
     }
@@ -70,44 +59,38 @@ public class Customer extends User {
         }
         this.phone = newPhone;
     }
+
     @Override
-    public void processOrder(Inventory inv, Database db, OrderCheckout oc){
-        try{
+    public void processOrder(Inventory inv, Database db, OrderCheckout oc) {
+        try {
             Order order = oc.createOrder(this);
             db.addOrder(order);
             incrementOrder();
-        }
-        catch(IllegalAccessException e) {
+        } catch (IllegalAccessException e) {
             System.out.println("Order placement failed. Please start a new order.");
             cancelOrder(inv, db, oc);
-        }
-        catch(ExceededCapacityException e) {
+        } catch (ExceededCapacityException e) {
             System.out.println("Order placement failed: system at capacity.");
             cancelOrder(inv, db, oc);
         }
-    } 
+    }
 
-    public void cancelOrder(Inventory inv, Database db, OrderCheckout oc){
+    public void cancelOrder(Inventory inv, Database db, OrderCheckout oc) {
         System.out.println("Order #" + oc.getOrderID() + " cancelled.");
     }
-    
+
     @Override
-    public String welcomeMessage() 
-    {
-        if(orderCount > 0)
-        {
-            return("Welcome Back " + this.userName + "!" + " You have placed " + orderCount + " orders with us.");
-        }
-        else
-        {
-            return("Welcome " + this.userName + "!");
+    public String welcomeMessage() {
+        if (orderCount > 0) {
+            return ("Welcome Back " + this.userName + "!" + " You have placed " + orderCount + " orders with us.");
+        } else {
+            return ("Welcome " + this.userName + "!");
         }
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "Customer[Name='" + getUserName() + "', Phone='" + phone + "', order count=" + orderCount + "]";
     }
-    
+
 }
