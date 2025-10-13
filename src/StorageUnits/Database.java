@@ -9,6 +9,8 @@ import Users.Manager;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Database implements Storage {
     private static Map<String, Manager> managers = new HashMap<>();
@@ -277,7 +279,7 @@ public class Database implements Storage {
     }
     
     public void menuDisplay(Inventory inv){
-        java.util.List<StorageUnits.FoodItem> items = new java.util.ArrayList<>(catalog);
+        List<StorageUnits.FoodItem> items = new ArrayList<>(catalog);
         System.out.println("\n----- Restaurant menu -----");
         System.out.printf("%-4s %-27s | %-6s | %-5s%n", "#", "Item", "Price", "Stock");
         System.out.println("-----------------------------------------------");
