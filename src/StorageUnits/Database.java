@@ -40,6 +40,7 @@ public class Database implements Storage {
     private void initializeUsers()
     {
         managers.put("johnd", new Manager("johnd",12345));
+        completedOrders.put(managers.get("johnd"), new LinkedList<>());
         customers.put("999-999-9999", new Customer("Example User", "999-999-9999", 3 ));
         customers.put("888-888-8888", new Customer("Another User", "888-888-8888", 5 ));
         customers.put("777-777-7777", new Customer("Third User", "777-777-7777", 2 ));
