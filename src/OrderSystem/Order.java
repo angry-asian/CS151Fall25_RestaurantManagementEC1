@@ -12,6 +12,13 @@ public class Order implements Comparable<Order> {
     private int orderID;
     private static int nextOrderID = 1;
 
+    /**
+     * Construct a new Order instance.
+     *
+     * @param finalPrice the total price charged for this order
+     * @param customer the Customer who placed this order
+     * @param finalOrder a map of FoodItem to quantity for the items in the order
+     */
     public Order(double finalPrice, Customer customer, HashMap<FoodItem, Integer> finalOrder) {
         this.orderID = nextOrderID;
         this.finalPrice = finalPrice;
@@ -36,11 +43,15 @@ public class Order implements Comparable<Order> {
         return customer;
     }
 
+
     @Override
     public String toString() {
         return String.format("Order #%d by %s%nOrder contents: %s%nCost: $%.2f", orderID, customer.getUserName(), finalOrder, finalPrice);
     }
 
+    /**
+     * Compare orders by their order ID to provide ordering.
+     */
     @Override
     public int compareTo(Order otherOrder) {
         return orderID - otherOrder.getOrderID();
