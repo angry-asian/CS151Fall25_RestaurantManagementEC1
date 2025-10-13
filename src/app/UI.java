@@ -8,8 +8,8 @@ import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
 import Users.Customer;
 import Users.Manager;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.HashMap;
 import java.util.Map.Entry;
 import java.util.Collections;
@@ -436,7 +436,7 @@ public abstract class UI {
         switch (input) {
 
             case "1": {
-                List<FoodItem> items = new ArrayList<>(db.getCatalog());
+                java.util.List<FoodItem> items = new java.util.ArrayList<>(db.getCatalog());
                 if (items.isEmpty()) {
                     System.out.println("Menu is empty.");
                     break;
@@ -513,7 +513,7 @@ public abstract class UI {
 
 
             case "3": {
-                List<FoodItem> items = new ArrayList<>(db.getCatalog());
+                java.util.List<FoodItem> items = new java.util.ArrayList<>(db.getCatalog());
                 if (items.isEmpty()) {
                     System.out.println("Menu is empty.");
                     break;
@@ -587,8 +587,8 @@ public abstract class UI {
                     break;
                 }
 
-                List<Integer> ids = new ArrayList<>(all.keySet());
-                Collections.sort(ids);
+                java.util.List<Integer> ids = new java.util.ArrayList<>(all.keySet());
+                java.util.Collections.sort(ids);
 
                 System.out.println("\n--- Orders ---");
                 for (int id : ids) {
