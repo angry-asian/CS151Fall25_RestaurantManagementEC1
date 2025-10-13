@@ -1,14 +1,17 @@
-CS 151 Restaurant Management (Team NYEA)
+CS 151 Restaurant Takeout App (Team NYEA)
 
 Overview:
+
 Slightly misleading in name, our project is an ordering system similar to the likes of DoorDash or UberEats. When the application is running, the user will be allowed to sign in as either a customer or a manager. 
 
 If you are a customer, the program will ask for a phone number and create an account for you. Here, you will be able to create an order from a list of menu options, applying a discount if you are a returning customer who has made a previous order. You are also allowed to change your phone number and delete your account.
 
-If you are a manager, the program requires a username and PIN, preventing signing in unless one matches within the database. Once the login is successful, managers will have the opportunity to create a new account, delete their existing account, change the prices of food, 
-—------------------------------------------------------------------------------------------------------------------
+If you are a manager, the program requires a username and PIN, preventing signing in unless one matches within the database. Once the login is successful, managers will have the opportunity to create a new account, delete their existing account, change the prices of food. 
+
+—------------------------------------------—------------------------------------------
 
 Design:
+
 Our program’s core classes consist of a Manager, Customer, OrderCheckout, Database, and Inventory class, with Order and FoodItem classes that focus on storing data. 
 
 Manager and Customer are subclasses of the User class, sharing the capability of deleting themselves and the ability to process orders, creating or completing, respectively. 
@@ -19,7 +22,8 @@ The customer then communicates with OrderCheckout, where OrderCheckout houses te
 
 Manager has the capability of changing prices, increasing the stock in Inventory, and processing created orders, choosing whether to confirm or deny the Orders in the Database from going through. 
 
-—------------------------------------------------------------------------------------------------------------------
+—------------------------------------------—------------------------------------------
+
 Installation Instructions:
 
 #1) Clone:  git clone : 
@@ -36,7 +40,8 @@ java app.Main
 #4 Follow the instructions on terminal
 
 
-—------------------------------------------------------------------------------------------------------------------
+—------------------------------------------—------------------------------------------
+
 Usage:
 
 Initially, the user is prompted whether to begin the application’s UI or EXIT, where EXIT will end the program at any step. Then use the program in the input on the keypad, choosing between option prompts in the terminal, For example. Users can enter ‘’1’ to go to a directory.
@@ -46,8 +51,9 @@ Then, the user can choose whether they are a customer or a manager. If the user 
 If the user selects a manager, they will be prompted to input a Manager username and PIN, preventing them from logging in if those parameters are not met. Once the login section is complete, the user will enter the Manager page, allowing the user to look at information in the inventory and database, while being able to process orders, either deleting or confirming the order. The manager can also delete Customers, add new Managers, and delete the current Manager.
 
 
-—------------------------------------------------------------------------------------------------------------------
-Contributions:
+—------------------------------------------—------------------------------------------
+
+Team Contributions:
 
 —Abhik—
 - Worked on OrderCheckout
@@ -67,8 +73,11 @@ Contributions:
 - Implement Login, Session management.
 - Account Creation and Deletion
 
-
 —Yug—
-- Worked on Database and Inventory
-- Implemented Manager Methods
-- Connected Database and Manager
+- Worked on Database, Inventory, Manager, and User
+- Implemented Manager Methods and connected Database and Manager
+- Worked on refining the UI (specifically the customerUser() method)
+- Implemented the first set of Unit Tests to valide code functionality.
+- Created the UML Diagram (refined by other members)
+- Took initiative to coordinate meeting times to discuss the project and ideate its execution.
+
