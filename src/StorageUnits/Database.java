@@ -64,7 +64,7 @@ public class Database implements Storage {
 
     public void addCustomer(Customer cust) throws ExceededCapacityException
     {
-        if(customers.size() > Storage.MAXIMUM_CAPACITY)
+        if(customers.size() + 1 > Storage.MAXIMUM_CAPACITY)
         {
             throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
         }
@@ -78,7 +78,7 @@ public class Database implements Storage {
 
     public boolean removeCustomerByPhone(String phone) throws MissingUserException
     {
-        if (customers.remove(phone) == null) {
+        if (getCustByPhone(phone) == null) {
             throw new MissingUserException("No customer with phone: " + phone);
         }
         return customers.remove(phone) != null;
@@ -89,7 +89,7 @@ public class Database implements Storage {
 
     public boolean removeManagerByUsername(String username) throws MissingUserException
     {
-        if (managers.remove(username) == null) {
+        if (getManagerByUsername(username) == null) {
             throw new MissingUserException("No manager with username: " + username);
         }  
         return managers.remove(username) != null;
