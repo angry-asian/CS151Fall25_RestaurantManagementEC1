@@ -88,7 +88,7 @@ public class Customer extends User {
     } 
 
     public void cancelOrder(Inventory inv, Database db, OrderCheckout oc){
-        System.out.println("Order #" + oc.getOrderID() + " cancelled.");
+        oc.clearOrder();
     }
     
     @Override
