@@ -34,7 +34,6 @@ public class Database implements Storage {
     }
 
 
-
     private void initializeCatalog(){
         catalog.add(new FoodItem("Pepperoni Pizza ", "Hand-tossed crust, mozzarella, pepperoni", 11.49));
         catalog.add(new FoodItem("House Salad with Mandarins", "Mixed greens, mandarin oranges, cucumbers, red onion, candied pecans, citrus vinaigrette", 8.49));
@@ -44,22 +43,19 @@ public class Database implements Storage {
     }
 
 
-
     // Manager & Customer
 
     public void addManager(String idVal, Manager manag) throws ExceededCapacityException
     {
-        if(managers.size() > Storage.MAXIMUM_CAPACITY)
+        if(managers.size() + 1 > Storage.MAXIMUM_CAPACITY)
         {
-            throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
+            throw new ExceededCapacityException("Cannot add more managers than the following amount: " + Storage.MAXIMUM_CAPACITY);
         }
         else{
             managers.put(idVal, manag);
-            System.out.println("Added customer: " + manag.getUserName());
+            System.out.println("Added manager: " + manag.getUserName());
         }
     }
-
-
 
 
     public void addCustomer(Customer cust) throws ExceededCapacityException
@@ -75,7 +71,6 @@ public class Database implements Storage {
     }
 
 
-
     public boolean removeCustomerByPhone(String phone) throws MissingUserException
     {
         if (getCustByPhone(phone) == null) {
@@ -83,8 +78,6 @@ public class Database implements Storage {
         }
         return customers.remove(phone) != null;
     }
-
-
 
 
     public boolean removeManagerByUsername(String username) throws MissingUserException
@@ -113,14 +106,10 @@ public class Database implements Storage {
     }
 
 
-
-
     public Manager getManagerByUsername(String username) 
     {
         return managers.get(username);
     }
-
-
 
 
     public boolean verifyManagerCredentials(String username, int pin) 
@@ -128,17 +117,6 @@ public class Database implements Storage {
         Manager m = managers.get(username);
         return m != null && m.verifyPIN(pin);
     }
-
-
-
-
-    // public void clearManager()
-    // {
-    //     managers.clear();
-    //     System.out.println("All the customers are cleared from the database.");
-    // }
-
-
 
 
     public void clearCustomer(){
@@ -149,7 +127,7 @@ public class Database implements Storage {
 
     public void addOrder(Order order) throws ExceededCapacityException
     {
-        if(orders.size() > Storage.MAXIMUM_CAPACITY)
+        if(orders.size() + 1 > Storage.MAXIMUM_CAPACITY)
         {
             throw new ExceededCapacityException("Cannot add more customers than the following amount: " + Storage.MAXIMUM_CAPACITY);
         }
@@ -160,14 +138,10 @@ public class Database implements Storage {
     }
 
 
-    
     public Map<Integer, Order> getAllOrders()
     {
         return orders;
     }
-
-
-
 
 
     public Order getMostRecentOrder()
@@ -188,6 +162,8 @@ public class Database implements Storage {
         Order o = orders.remove(orderId);
         return (o != null);
     }
+
+
     // Catalog
 
     public TreeSet<FoodItem> getCatalog()
@@ -195,8 +171,22 @@ public class Database implements Storage {
         return catalog;
     }
 
+    public void addFoodItem(FoodItem item) throws ExceededCapacityException {
+        if (catalog.size() >= Storage.MAXIMUM_CAPACITY) {
+            throw new ExceededCapacityException("Cannot add more catalog items than: " + Storage.MAXIMUM_CAPACITY);
+        }
+        catalog.add(item);
+    }
 
-
+    public void removeFoodItem(String itemName) {
+        FoodItem item = itemInCatalog(itemName);
+        if(item != null){
+            catalog.remove(item);
+        }
+        else{
+            System.out.println("Item not found in catalog: " + itemName);
+        }
+    }
 
 
     public static FoodItem itemInCatalog(String itemName){
@@ -208,9 +198,6 @@ public class Database implements Storage {
         }
         return inCatalog;
     }
-
-
-
 
 
     public void updateItemPrice(String itemName, double priceNew) throws InvalidValueException
@@ -232,6 +219,7 @@ public class Database implements Storage {
         }
         throw new InvalidValueException("Item does not exist in the catalog: " + itemName);
     }
+
 
     //Revenue
 
@@ -255,13 +243,17 @@ public class Database implements Storage {
             System.out.println("An unepxected error occured during the update of the revenue" + e.getMessage());
         }
     }
+
+
     public void recordOrderHistory(String userName, Order order){
+        if (completedOrders.size() >= Storage.MAXIMUM_CAPACITY) {
+            System.out.println("Cannot record more completed orders than: " + Storage.MAXIMUM_CAPACITY);
+            return;
+        }
         completedOrders.put(userName,order);
     }
     
 
-
-    
     public double getTotalRevenue()
     {
         return totalRevenue;
@@ -276,6 +268,7 @@ public class Database implements Storage {
         System.out.println(String.format("Total Revenue: $%.2f", totalRevenue));
     }
     
+
     public void menuDisplay(Inventory inv){
         java.util.List<StorageUnits.FoodItem> items = new java.util.ArrayList<>(catalog);
         System.out.println("\n----- Restaurant menu -----");
