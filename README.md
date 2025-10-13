@@ -74,9 +74,9 @@ Team Contributions:
 - Account Creation and Deletion
 
 —Yug—
-- Worked on Database, Inventory, Manager, and User
+- Worked on Database, Inventory, Manager, and User (changes were made by other members)
 - Implemented Manager Methods and connected Database and Manager
-- Worked on refining the UI (specifically the customerUser() method)
+- Worked on the initial stages of UI class.
 - Implemented the first set of Unit Tests to valide code functionality.
 - Created the UML Diagram (refined by other members)
 - Took initiative to coordinate meeting times to discuss the project and ideate its execution.
