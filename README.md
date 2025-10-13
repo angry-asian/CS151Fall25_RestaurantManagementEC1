@@ -75,7 +75,7 @@ Team Contributions:
 
 —Yug—
 - Worked on Database, Inventory, Manager, and User (changes were made by other members)
-- Implemented Manager Methods and connected Database and Manager
+- Implemented some of the Manager Methods and worked on connecting Manager and Database.
 - Worked on the initial stages of UI class.
 - Implemented the first set of Unit Tests to valide code functionality.
 - Created the UML Diagram (refined by other members)
