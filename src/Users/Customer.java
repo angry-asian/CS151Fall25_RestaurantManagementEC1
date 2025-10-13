@@ -4,6 +4,7 @@ import Exceptions.ExceededCapacityException;
 import OrderSystem.Order;
 import OrderSystem.OrderCheckout;
 import StorageUnits.Database;
+import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
 
 public class Customer extends User {
@@ -79,16 +80,19 @@ public class Customer extends User {
         }
         catch(IllegalAccessException e) {
             System.out.println("Order placement failed. Please start a new order.");
-            cancelOrder(inv, db, oc);
+            cancelAllOrder(oc);
         }
         catch(ExceededCapacityException e) {
             System.out.println("Order placement failed: system at capacity.");
-            cancelOrder(inv, db, oc);
+            cancelAllOrder(oc);
         }
     } 
 
-    public void cancelOrder(Inventory inv, Database db, OrderCheckout oc){
+    public void cancelAllOrder(OrderCheckout oc){
         oc.clearOrder();
+    }
+    public void cancelOrder(OrderCheckout oc, FoodItem toRemove){
+        oc.removeFromOrder(toRemove);
     }
     
     @Override

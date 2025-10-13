@@ -255,7 +255,7 @@ public abstract class UI {
                                 case "b":
                                     break;
                                 case "c":
-                                    oc.clearOrder();
+                                    cust.cancelAllOrder(oc);
                                     System.out.println("Cart cleared.");
                                     break;
                                 case "r": {
@@ -280,7 +280,7 @@ public abstract class UI {
                                         break;
                                     }
                                     FoodItem toRemove = cartEntries.get(removeIndex - 1).getKey();
-                                    oc.removeFromOrder(toRemove);
+                                    cust.cancelOrder(oc, toRemove);
                                     System.out.println(toRemove.getName() + " removed from cart.");
                                     break;
                                 }
