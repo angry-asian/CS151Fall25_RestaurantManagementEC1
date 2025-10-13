@@ -2,6 +2,7 @@ package app;
 
 import Exceptions.ExceededCapacityException;
 import OrderSystem.OrderCheckout;
+import OrderSystem.Order;
 import StorageUnits.Database;
 import StorageUnits.FoodItem;
 import StorageUnits.Inventory;
@@ -10,6 +11,7 @@ import Users.Manager;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map.Entry;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Scanner;
@@ -233,11 +235,11 @@ public abstract class UI {
                             System.out.printf("%-4s %-27s | %-8s | %-6s%n", "#", "Item", "Quantity", "Price");
                             System.out.println("-----------------------------------------------");
 
-                            List<Map.Entry<FoodItem, Integer>> cartEntries = new ArrayList<>(oc.getOrderItems().entrySet());
+                            List<Entry<FoodItem, Integer>> cartEntries = new ArrayList<>(oc.getOrderItems().entrySet());
                             double subtotal = 0.0;
 
                             for (int i = 0; i < cartEntries.size(); i++) {
-                                Map.Entry<FoodItem, Integer> entry = cartEntries.get(i);
+                                Entry<FoodItem, Integer> entry = cartEntries.get(i);
                                 FoodItem f = entry.getKey();
                                 int qty = entry.getValue();
                                 double lineTotal = f.getPrice() * qty;
@@ -308,7 +310,7 @@ public abstract class UI {
                             cust.processOrder(inv, db, oc);
                             System.out.println("\n--- Receipt ---");
                             System.out.println(oc.buildReceipt());
-                            for (Map.Entry<FoodItem, Integer> e : toDecrement.entrySet()) 
+                            for (Entry<FoodItem, Integer> e : toDecrement.entrySet()) 
                             {
                                 inv.decreaseStock(e.getKey().getName(), e.getValue());
                             }
@@ -571,15 +573,15 @@ public abstract class UI {
                     break;
                 }
                 System.out.println("\n--- Orders ---");
-                for (Map.Entry<Integer, OrderSystem.Order> e : all.entrySet()) {
-                    OrderSystem.Order o = e.getValue();
+                for (Entry<Integer, Order> e : all.entrySet()) {
+                    Order o = e.getValue();
                     System.out.println(o); 
                 }
                 break;
             }
 
             case "5": {
-                Map<Integer, OrderSystem.Order> all = db.getAllOrders();
+                Map<Integer, Order> all = db.getAllOrders();
                 if (all == null || all.isEmpty()) {
                     System.out.println("No orders to process.");
                     break;
