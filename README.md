@@ -56,9 +56,10 @@ If the user selects a manager, they will be prompted to input a Manager username
 Team Contributions:
 
 —Abhik—
-- Worked on OrderCheckout
-- Implemented receipt code
-- Added FoodItem 
+- Worked on OrderCheckout, and connected with Manager, Customer, Database, and UI
+- Implemented customer interaction with Order creation
+- Added FoodItem implementation across classes instead of storing items as Strings
+- Performed UI debugging in late-stage development
 
 —Ethan—
 - Project Leader 
