@@ -49,7 +49,7 @@ public class Manager extends User {
     }
 
     /**
-     * The purpose of this method is to  delete a manager from the database
+     * The purpose of this method is to delete a manager from the database.
      * @param db the manager part of the system currently. 
      */
     @Override
@@ -66,8 +66,8 @@ public class Manager extends User {
 
     /**
      * This method is important because it processes the most recent order in the database.
-     * The method retrieves the most recent order, decreases the inventory stock, makes updated to revenue, 
-     * removes the processed order from active order, and also records any completed order into the order history to keep
+     * The method retrieves the most recent order, decreases the inventory stock, makes updates to revenue, 
+     * removes the processed order from active orders, and also records any completed order into the order history to keep
      * track of what purchases have been made before.
      * @param inv is the Inventory instance which is utilised to make the updates to the stock
      * @param db is the instance from Database where orders and revenue are lodged and stored
@@ -80,11 +80,13 @@ public class Manager extends User {
             System.out.println("Please have the customer complete or cancel their checkout first.");
             return;
         }
+
         Order currentOrder = db.getMostRecentOrder();
         if (currentOrder == null) {
             System.out.println("No orders to process.");
             return;
         }
+
         for (Map.Entry<FoodItem, Integer> stockInOrder : currentOrder.getFinalOrder().entrySet()) {
             FoodItem item = stockInOrder.getKey();
             int quantity = stockInOrder.getValue();
@@ -95,25 +97,26 @@ public class Manager extends User {
         db.removeOrder(currentOrder.getOrderID());
         db.recordOrderHistory(getUserName(), currentOrder);
         ordersFulfilledCount++;
+
         System.out.println("Processed order #" + currentOrder.getOrderID() + " by manager " + getUserName());
     }
 
     /**
-     * THis method changes the price of items in the catalog
-     * @param itemName food items whose price needs to be changed
-     * @param newPrice the newprice that needs to be allocated to the food item
+     * This method changes the price of items in the catalog
+     * @param itemName food item whose price needs to be changed
+     * @param newPrice the new price that needs to be allocated to the food item
      * @param db the instance of Database used for the catalog updates
      */
     public void changePrice(String itemName, double newPrice, Database db)
     {
-        if(newPrice < 1.00 || newPrice>100.00)
+        if(newPrice < 1.00 || newPrice > 100.00)
         {
             System.out.println("Incorrect price allocation. Please ensure the price is between $1.00 and $100.00");
             return;
         }
         try {
             db.updateItemPrice(itemName, newPrice);
-            System.out.println("Yayy, price update for " + itemName + " new price is $" + newPrice);
+            System.out.println("Yayy, price update for " + itemName + " new price is $" + String.format("%.2f", newPrice));
         } catch (Exception e) {
             System.out.println("Oops, there was an error updating the price: " + e.getMessage());
         }
@@ -127,11 +130,12 @@ public class Manager extends User {
      */
     public void increaseStock(String foodItem, int addAmt, Inventory inv)
     {
-        if(addAmt <=0 || addAmt>100)
+        if(addAmt <= 0 || addAmt > 100)
         {
             System.out.println("Invalid value. Please ensure value is between 1 and 100");
             return;
         }
         inv.increaseStock(foodItem, addAmt);
+        System.out.println("Stock for " + foodItem + " increased by " + addAmt + " units.");
     }
 }
